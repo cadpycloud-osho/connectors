@@ -1,0 +1,3072 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension-documentation>
+    <configs>
+        <config name="config">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="name">
+                    <description><![CDATA[The identifier of this element used to reference it in other components]]></description>
+                </parameter>
+                <parameter name="expirationPolicy">
+                    <description><![CDATA[Configures the minimum amount of time that a dynamic configuration instance can remain idle before the runtime considers it eligible for expiration. This does not mean that the platform will expire the instance at the exact moment that it becomes eligible. The runtime will actually purge the instances when it sees it fit.]]></description>
+                </parameter>
+            </parameters>
+        </config>
+    </configs>
+    <connections>
+        <connection name="basic">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="sessionToken">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionTimeout">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionTimeoutUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="maxConnections">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="socketTimeout">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="socketTimeoutUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="accessKey">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="secretKey">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="region">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tryDefaultAWSCredentialsProviderChain">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="customServiceEndpoint">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tlsContext">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reconnection">
+                    <description><![CDATA[When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn't pass after exhausting the associated reconnection strategy]]></description>
+                </parameter>
+                <parameter name="proxyHost">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="proxyPort">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="proxyUsername">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="proxyPassword">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="proxyDomain">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="proxyWorkstation">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </connection>
+        <connection name="role">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="roleARN">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="customStsEndpoint">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionTimeout">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="connectionTimeoutUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="maxConnections">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="socketTimeout">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="socketTimeoutUnit">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="accessKey">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="secretKey">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="region">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tryDefaultAWSCredentialsProviderChain">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="customServiceEndpoint">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tlsContext">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reconnection">
+                    <description><![CDATA[When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn't pass after exhausting the associated reconnection strategy]]></description>
+                </parameter>
+                <parameter name="proxyHost">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="proxyPort">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="proxyUsername">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="proxyPassword">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="proxyDomain">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="proxyWorkstation">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </connection>
+    </connections>
+    <extension name="Amazon EC2">
+        <description><![CDATA[]]></description>
+        <parameters/>
+    </extension>
+    <operations>
+        <operation name="allocateAddress">
+            <description><![CDATA[Acquires an Elastic IP address.]]></description>
+            <parameters>
+                <parameter name="domain">
+                    <description><![CDATA[Set to vpc to allocate the address for use with instances in a VPC. Default: The address is for use with instances in EC2-Classic. Valid Values: vpc | standard]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="assignIpv6Addresses">
+            <description><![CDATA[Assigns one or more IPv6 addresses to the specified network interface.]]></description>
+            <parameters>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[The ID of the network interface.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="ipv6AddressCount">
+                    <description><![CDATA[The number of IPv6 addresses to assign to the network interface. Amazon EC2 automatically selects the IPv6 addresses from the subnet range. You can't use this option if specifying specific IPv6 addresses.]]></description>
+                </parameter>
+                <parameter name="ipv6Addresses">
+                    <description><![CDATA[One or more specific IPv6 addresses to be assigned to the network interface. You can't use this option if you're specifying a number of IPv6 addresses.]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="assignPrivateIpAddresses">
+            <description><![CDATA[Assigns one or more secondary private IP addresses to the specified network interface]]></description>
+            <parameters>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[The ID of the network interface.]]></description>
+                </parameter>
+                <parameter name="allowReassignment">
+                    <description><![CDATA[Indicates whether to allow an IP address that is already assigned to another network interface or instance to be reassigned to the specified network interface.]]></description>
+                </parameter>
+                <parameter name="privateIpAddresses">
+                    <description><![CDATA[One or more IP addresses to be assigned as a secondary private IP address to the network interface. You can't specify this parameter when also specifying a number of secondary IP addresses.]]></description>
+                </parameter>
+                <parameter name="secondaryPrivateIpAddressCount">
+                    <description><![CDATA[The number of secondary IP addresses to assign to the network interface. You can't specify this parameter when also specifying private IP addresses.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="associateAddress">
+            <description><![CDATA[Associates an Elastic IP address with an instance or a network interface.]]></description>
+            <parameters>
+                <parameter name="allocationId">
+                    <description><![CDATA[[EC2-VPC] The allocation ID. This is required for EC2-VPC.]]></description>
+                </parameter>
+                <parameter name="allowReassociation">
+                    <description><![CDATA[[EC2-VPC] For a VPC in an EC2-Classic account, specify true to allow an Elastic IP address that is already associated with an instance or network interface to be reassociated with the specified instance or network interface. Otherwise, the operation fails.]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the instance.]]></description>
+                </parameter>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[[EC2-VPC] The ID of the network interface]]></description>
+                </parameter>
+                <parameter name="privateIpAddress">
+                    <description><![CDATA[[EC2-VPC] The primary or secondary private IP address to associate with the Elastic IP address.]]></description>
+                </parameter>
+                <parameter name="publicIp">
+                    <description><![CDATA[The Elastic IP address. This is required for EC2-Classic.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="associateIamInstanceProfile">
+            <description><![CDATA[Associates an IAM instance profile with a running or stopped instance. You cannot associate more than one IAM instance profile with an instance.]]></description>
+            <parameters>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the instance.]]></description>
+                </parameter>
+                <parameter name="profileName">
+                    <description><![CDATA[The NAME of the instance profile.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="attachNetworkInterface">
+            <description><![CDATA[Attaches a network interface to an instance.]]></description>
+            <parameters>
+                <parameter name="deviceIndex">
+                    <description><![CDATA[The index of the device for the network interface attachment.]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the instance.]]></description>
+                </parameter>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[The ID of the network interface.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="attachVolume">
+            <description><![CDATA[Attaches an EBS volume to a running or stopped instance and exposes it to the instance with the specified device name. Encrypted EBS volumes may only be attached to instances that support Amazon EBS encryption.]]></description>
+            <parameters>
+                <parameter name="volumeId">
+                    <description><![CDATA[The ID of the EBS volume.]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the instance.]]></description>
+                </parameter>
+                <parameter name="device">
+                    <description><![CDATA[The device name to expose to the instance (for example, /dev/sdh or xvdh).]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="authorizeSecurityGroupEgress">
+            <description><![CDATA[[EC2-VPC only] Adds one or more egress rules to a security group for use with a VPC.]]></description>
+            <parameters>
+                <parameter name="groupId">
+                    <description><![CDATA[The ID of the security group.]]></description>
+                </parameter>
+                <parameter name="cidrIp">
+                    <description><![CDATA[The CIDR IPv4 address range.]]></description>
+                </parameter>
+                <parameter name="ipProtocol">
+                    <description><![CDATA[The IP protocol name or number.]]></description>
+                </parameter>
+                <parameter name="fromPort">
+                    <description><![CDATA[The start of port range for the TCP and UDP protocols, or an ICMP type number.]]></description>
+                </parameter>
+                <parameter name="toPort">
+                    <description><![CDATA[The end of port range for the TCP and UDP protocols, or an ICMP type number.]]></description>
+                </parameter>
+                <parameter name="ipPermissions">
+                    <description><![CDATA[A set of IP permissions.]]></description>
+                </parameter>
+                <parameter name="sourceSecurityGroupName">
+                    <description><![CDATA[The name of a destination security group.]]></description>
+                </parameter>
+                <parameter name="sourceSecurityGroupOwnerId">
+                    <description><![CDATA[The AWS account number for a destination security group.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="authorizeSecurityGroupIngress">
+            <description><![CDATA[Adds one or more ingress rules to a security group.]]></description>
+            <parameters>
+                <parameter name="groupId">
+                    <description><![CDATA[The ID of the security group.]]></description>
+                </parameter>
+                <parameter name="groupName">
+                    <description><![CDATA[[EC2-Classic, default VPC] The name of the security group.]]></description>
+                </parameter>
+                <parameter name="cidrIp">
+                    <description><![CDATA[The CIDR IPv4 address range.]]></description>
+                </parameter>
+                <parameter name="ipProtocol">
+                    <description><![CDATA[The IP protocol name (tcp, udp, icmp) or number.]]></description>
+                </parameter>
+                <parameter name="fromPort">
+                    <description><![CDATA[The start of port range for the TCP and UDP protocols, or an ICMP/ICMPv6 type number.]]></description>
+                </parameter>
+                <parameter name="toPort">
+                    <description><![CDATA[The end of port range for the TCP and UDP protocols, or an ICMP/ICMPv6 code number.]]></description>
+                </parameter>
+                <parameter name="ipPermissions">
+                    <description><![CDATA[A set of IP permissions.]]></description>
+                </parameter>
+                <parameter name="sourceSecurityGroupName">
+                    <description><![CDATA[[EC2-Classic, default VPC] The name of the source security group.]]></description>
+                </parameter>
+                <parameter name="sourceSecurityGroupOwnerId">
+                    <description><![CDATA[[EC2-Classic] The AWS account number for the source security group, if the source security group is in a different account.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="copySnapshot">
+            <description><![CDATA[Copies a point-in-time snapshot of an EBS volume and stores it in Amazon S3. You can copy the snapshot within the same region or from one region to another. You can use the snapshot to create EBS volumes or Amazon Machine Images (AMIs). The snapshot is copied to the regional endpoint that you send the HTTP request to. Copies of encrypted EBS snapshots remain encrypted. Copies of unencrypted snapshots remain unencrypted, unless the Encrypted flag is specified during the snapshot copy operation. By default, encrypted snapshot copies use the default AWS Key Management Service (AWS KMS) customer key (CMK); however, you can specify a non-default CMK with the KmsKeyId parameter. To copy an encrypted snapshot that has been shared from another account, you must have permissions for the CMK used to encrypt the snapshot. Snapshots created by the CopySnapshot action have an arbitrary volume ID that should not be used for any purpose.]]></description>
+            <parameters>
+                <parameter name="sourceSnapshotId">
+                    <description><![CDATA[The ID of the EBS snapshot to copy.]]></description>
+                </parameter>
+                <parameter name="sourceRegion">
+                    <description><![CDATA[The ID of the region that contains the snapshot to be copied.]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[A description for the EBS snapshot.]]></description>
+                </parameter>
+                <parameter name="destinationRegion">
+                    <description><![CDATA[The destination region to use in the PresignedUrl parameter of a snapshot copy operation.]]></description>
+                </parameter>
+                <parameter name="presignedUrl">
+                    <description><![CDATA[The pre-signed URL that facilitates copying an encrypted snapshot.]]></description>
+                </parameter>
+                <parameter name="encrypted">
+                    <description><![CDATA[Specifies whether the destination snapshot should be encrypted.]]></description>
+                </parameter>
+                <parameter name="kmsKeyId">
+                    <description><![CDATA[The full ARN of the AWS Key Management Service (AWS KMS) CMK to use when creating the snapshot copy.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="createImage">
+            <description><![CDATA[Creates an Amazon EBS-backed AMI from a running or stopped instance.]]></description>
+            <parameters>
+                <parameter name="instanceId">
+                    <description><![CDATA[instance information]]></description>
+                </parameter>
+                <parameter name="iName">
+                    <description><![CDATA[instance name]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="createKeyPair">
+            <description><![CDATA[Creates a new 2048-bit RSA key pair with the specified name. The public key is stored by Amazon EC2 and the private key is returned to you. The private key is returned as an unencrypted PEM encoded PKCS#8 private key. If a key with the specified name already exists, Amazon EC2 returns an error.]]></description>
+            <parameters>
+                <parameter name="keyName">
+                    <description><![CDATA[A unique name for the key pair.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="createNetworkInterface">
+            <description><![CDATA[Creates a network interface in the specified subnet.]]></description>
+            <parameters>
+                <parameter name="subnetId">
+                    <description><![CDATA[The ID of the subnet to associate with the network interface.]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[A description for the network interface.]]></description>
+                </parameter>
+                <parameter name="groups">
+                    <description><![CDATA[The IDs of one or more security groups.]]></description>
+                </parameter>
+                <parameter name="ipv6AddressCount">
+                    <description><![CDATA[The number of IPv6 addresses to assign to a network interface. Amazon EC2 automatically selects the IPv6 addresses from the subnet range.]]></description>
+                </parameter>
+                <parameter name="ipv6Addresses">
+                    <description><![CDATA[One or more specific IPv6 addresses from the IPv6 CIDR block range of your subnet. You can't use this option if you're specifying a number of IPv6 addresses.]]></description>
+                </parameter>
+                <parameter name="privateIpAddress">
+                    <description><![CDATA[The primary private IPv4 address of the network interface]]></description>
+                </parameter>
+                <parameter name="privateIpAddresses">
+                    <description><![CDATA[One or more private IPv4 addresses.]]></description>
+                </parameter>
+                <parameter name="secondaryPrivateIpAddressCount">
+                    <description><![CDATA[The number of secondary private IPv4 addresses to assign to a network interface.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="createSecurityGroup">
+            <description><![CDATA[Creates a security group.]]></description>
+            <parameters>
+                <parameter name="vpcId">
+                    <description><![CDATA[The ID of the VPC.]]></description>
+                </parameter>
+                <parameter name="groupName">
+                    <description><![CDATA[The name of the security group.]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[A description for the security group.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="createSnapshot">
+            <description><![CDATA[Creates a snapshot of an EBS volume and stores it in Amazon S3. You can use snapshots for backups, to make copies of EBS volumes, and to save data before shutting down an instance. When a snapshot is created, any AWS Marketplace product codes that are associated with the source volume are propagated to the snapshot. You can take a snapshot of an attached volume that is in use. However, snapshots only capture data that has been written to your EBS volume at the time the snapshot command is issued; this may exclude any data that has been cached by any applications or the operating system. If you can pause any file systems on the volume long enough to take a snapshot, your snapshot should be complete. However, if you cannot pause all file writes to the volume, you should unmount the volume from within the instance, issue the snapshot command, and then remount the volume to ensure a consistent and complete snapshot. You may remount and use your volume while the snapshot status is pending.]]></description>
+            <parameters>
+                <parameter name="volumeId">
+                    <description><![CDATA[The ID of the EBS volume.]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[A description for the snapshot.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="createTags">
+            <description><![CDATA[Adds or overwrites one or more tags for the specified Amazon EC2 resource or resources. Each resource can have a maximum of 50 tags. Each tag consists of a key and optional value. Tag keys must be unique per resource.]]></description>
+            <parameters>
+                <parameter name="resources">
+                    <description><![CDATA[The IDs of one or more resources to tag. For example, ami-1a2b3c4d.]]></description>
+                </parameter>
+                <parameter name="tags">
+                    <description><![CDATA[One or more tags. The value parameter is required, but if you don't want the tag to have a value, specify the parameter with no value, and we set the value to an empty string.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="createVolume">
+            <description><![CDATA[Creates an EBS volume that can be attached to an instance in the same Availability Zone. The volume is created in the regional endpoint that you send the HTTP request to. You can create a new empty volume or restore a volume from an EBS snapshot. Any AWS Marketplace product codes from the snapshot are propagated to the volume. You can create encrypted volumes with the Encrypted parameter. Encrypted volumes may only be attached to instances that support Amazon EBS encryption. Volumes that are created from encrypted snapshots are also automatically encrypted.]]></description>
+            <parameters>
+                <parameter name="availabilityZone">
+                    <description><![CDATA[The Availability Zone in which to create the volume.]]></description>
+                </parameter>
+                <parameter name="encrypted">
+                    <description><![CDATA[Specifies whether the volume should be encrypted.]]></description>
+                </parameter>
+                <parameter name="iops">
+                    <description><![CDATA[Only valid for Provisioned IOPS SSD volumes. The number of I/O operations per second (IOPS) to provision for the volume, with a maximum ratio of 50 IOPS/GiB.]]></description>
+                </parameter>
+                <parameter name="kmsKeyId">
+                    <description><![CDATA[The full ARN of the AWS Key Management Service (AWS KMS) customer key (CMK) to use when creating the encrypted volume.]]></description>
+                </parameter>
+                <parameter name="size">
+                    <description><![CDATA[The size of the volume, in GiBs.]]></description>
+                </parameter>
+                <parameter name="snapshotId">
+                    <description><![CDATA[The snapshot from which to create the volume.]]></description>
+                </parameter>
+                <parameter name="volumeType">
+                    <description><![CDATA[The volume type.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="deleteKeyPair">
+            <description><![CDATA[Deletes the specified key pair, by removing the public key from Amazon EC2.]]></description>
+            <parameters>
+                <parameter name="keyName">
+                    <description><![CDATA[the name of the key pair to be deleted]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="deleteNetworkInterface">
+            <description><![CDATA[Deletes the specified network interface. You must detach the network interface before you can delete it.]]></description>
+            <parameters>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[The ID of the network interface.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="deleteSecurityGroup">
+            <description><![CDATA[Deletes a security group.]]></description>
+            <parameters>
+                <parameter name="groupId">
+                    <description><![CDATA[The ID of the security group.]]></description>
+                </parameter>
+                <parameter name="groupName">
+                    <description><![CDATA[[EC2-Classic, default VPC] The name of the security group.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="deleteSnapshot">
+            <description><![CDATA[Deletes the specified snapshot. When you make periodic snapshots of a volume, the snapshots are incremental, and only the blocks on the device that have changed since your last snapshot are saved in the new snapshot. When you delete a snapshot, only the data not needed for any other snapshot is removed. So regardless of which prior snapshots have been deleted, all active snapshots will have access to all the information needed to restore the volume. You cannot delete a snapshot of the root device of an EBS volume used by a registered AMI. You must first de-register the AMI before you can delete the snapshot.]]></description>
+            <parameters>
+                <parameter name="snapshotId">
+                    <description><![CDATA[The ID of the EBS snapshot.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="deleteTags">
+            <description><![CDATA[Deletes a specific set of tags from a specific set of resources. This call is designed to follow a DescribeTags call. You first determine what tags a resource has, and then you call DeleteTags with the resource ID and the specific tags you want to delete.]]></description>
+            <parameters>
+                <parameter name="resources">
+                    <description><![CDATA[The ID of the resource. For example, ami-1a2b3c4d. You can specify more than one resource ID.]]></description>
+                </parameter>
+                <parameter name="tags">
+                    <description><![CDATA[One or more tags to delete. If you omit the value parameter, we delete the tag regardless of its value. If you specify this parameter with an empty string as the value, we delete the key only if its value is an empty string.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="deleteVolume">
+            <description><![CDATA[Deletes the specified EBS volume. The volume must be in the available state (not attached to an instance). The volume may remain in the deleting state for several minutes.]]></description>
+            <parameters>
+                <parameter name="volumeId">
+                    <description><![CDATA[The ID of the volume.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="deregisterImage">
+            <description><![CDATA[Deregisters the specified AMI. Once deregistered, the AMI cannot be used to launch new instances.]]></description>
+            <parameters>
+                <parameter name="imageId">
+                    <description><![CDATA[AMI id to be deregistered]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeAddresses">
+            <description><![CDATA[Describes one or more of your Elastic IP addresses.]]></description>
+            <parameters>
+                <parameter name="allocationIds">
+                    <description><![CDATA[[EC2-VPC] One or more allocation IDs.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters. Filter names and values are case-sensitive.]]></description>
+                </parameter>
+                <parameter name="publicIps">
+                    <description><![CDATA[[EC2-Classic] One or more Elastic IP addresses.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeAvailabilityZones">
+            <description><![CDATA[Describes one or more of the Availability Zones that are currently available to the account. The results include zones only for the region you're currently using.]]></description>
+            <parameters>
+                <parameter name="zoneNames">
+                    <description><![CDATA[The names of one or more Availability Zones.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeIamInstanceProfileAssociations">
+            <description><![CDATA[Describes your IAM instance profile associations.]]></description>
+            <parameters>
+                <parameter name="associationIds">
+                    <description><![CDATA[One or more IAM instance profile associations.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeImageAttribute">
+            <description><![CDATA[Describes an attributes of an AMI. You can specify only one attribute at a time.]]></description>
+            <parameters>
+                <parameter name="imageId">
+                    <description><![CDATA[The ID of the AMI.]]></description>
+                </parameter>
+                <parameter name="attribute">
+                    <description><![CDATA[The attribute to reset (currently you can only reset the launch permission attribute).]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeImages">
+            <description><![CDATA[Describes one or more of the images available to you (AMIs, AKIs, and ARIs). Images available to you include public images, private images that you own, and private images owned by other AWS accounts but for which you have explicit launch permissions.]]></description>
+            <parameters>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeInstanceAttribute">
+            <description><![CDATA[Describes the specified attribute of the specified instance. You can specify only one attribute at a time. Valid attribute values are: instanceType | kernel | ramdisk | userData | disableApiTermination | instanceInitiatedShutdownBehavior | rootDeviceName | blockDeviceMapping | productCodes | sourceDestCheck | groupSet | ebsOptimized | sriovNetSupport]]></description>
+            <parameters>
+                <parameter name="attribute">
+                    <description><![CDATA[The instance attribute.]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the instance.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeInstanceStatus">
+            <description><![CDATA[Describes the status of one or more instances. If instanceIds or filters are specified, return all instances, otherwise return only running instances.]]></description>
+            <parameters>
+                <parameter name="instanceIds">
+                    <description><![CDATA[One or more instance IDs.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeInstances">
+            <description><![CDATA[Describes one or more of your instances. If you specify one or more instance IDs, Amazon EC2 returns information for those instances. If you do not specify instance IDs, Amazon EC2 returns information for all relevant instances. If you specify an instance ID that is not valid, an error is returned. If you specify an instance that you do not own, it is not included in the returned results.]]></description>
+            <parameters>
+                <parameter name="instanceIds">
+                    <description><![CDATA[One or more instance IDs.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeKeyPairs">
+            <description><![CDATA[Describes one or more of your key pairs.]]></description>
+            <parameters>
+                <parameter name="keyNames">
+                    <description><![CDATA[One or more key pair names to which we need describeKeyPairs service to return information for. When the list is null or empty, it returns all the available KeyPairs' information.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeMovingAddresses">
+            <description><![CDATA[Describes your Elastic IP addresses that are being moved to the EC2-VPC platform, or that are being restored to the EC2-Classic platform. This request does not return information about any other Elastic IP addresses in your account.]]></description>
+            <parameters>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="publicIps">
+                    <description><![CDATA[One or more Elastic IP addresses.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="streamingStrategy">
+                    <description><![CDATA[Configure if repeatable streams should be used and their behaviour]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeNetworkInterfaceAttribute">
+            <description><![CDATA[Describes a network interface attribute. You can specify only one attribute at a time.]]></description>
+            <parameters>
+                <parameter name="attribute">
+                    <description><![CDATA[The attribute of the network interface. This parameter is required.]]></description>
+                </parameter>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[The ID of the network interface.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeNetworkInterfaces">
+            <description><![CDATA[Describes one or more of your network interfaces.]]></description>
+            <parameters>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="networkInterfaceIds">
+                    <description><![CDATA[One or more network interface IDs.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeRegions">
+            <description><![CDATA[Describes one or more regions that are currently available to you.]]></description>
+            <parameters>
+                <parameter name="regionNames">
+                    <description><![CDATA[The names of one or more regions.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeSecurityGroupReferences">
+            <description><![CDATA[[EC2-VPC only] Describes the VPCs on the other side of a VPC peering connection that are referencing the security groups you've specified in this request.]]></description>
+            <parameters>
+                <parameter name="groupIds">
+                    <description><![CDATA[One or more security group IDs in your account.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeSecurityGroups">
+            <description><![CDATA[Describes one or more of your security groups.]]></description>
+            <parameters>
+                <parameter name="groupIds">
+                    <description><![CDATA[One or more security group IDs.]]></description>
+                </parameter>
+                <parameter name="groupNames">
+                    <description><![CDATA[[EC2-Classic and default VPC only] One or more security group names.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeSnapshotAttribute">
+            <description><![CDATA[Describes the specified attribute of the specified snapshot. You can specify only one attribute at a time.]]></description>
+            <parameters>
+                <parameter name="snapshotId">
+                    <description><![CDATA[The ID of the EBS snapshot.]]></description>
+                </parameter>
+                <parameter name="attribute">
+                    <description><![CDATA[The snapshot attribute you would like to view.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeSnapshots">
+            <description><![CDATA[Describes one or more of the EBS snapshots available to you. Available snapshots include public snapshots available for any AWS account to launch, private snapshots that you own, and private snapshots owned by another AWS account but for which you've been given explicit create volume permissions. The list of snapshots returned can be modified by specifying snapshot IDs, snapshot owners, or AWS accounts with create volume permissions. If no options are specified, Amazon EC2 returns all snapshots for which you have create volume permissions. If you specify one or more snapshot IDs, only snapshots that have the specified IDs are returned. If you specify an invalid snapshot ID, an error is returned. If you specify a snapshot ID for which you do not have access, it is not included in the returned results. If you specify one or more snapshot owners using the OwnerIds option, only snapshots from the specified owners and for which you have access are returned. The results can include the AWS account IDs of the specified owners, amazon for snapshots owned by Amazon, or self for snapshots that you own. If you specify a list of restorable users, only snapshots with create snapshot permissions for those users are returned. You can specify AWS account IDs (if you own the snapshots), self for snapshots for which you own or have explicit permissions, or all for public snapshots.]]></description>
+            <parameters>
+                <parameter name="snapshotIds">
+                    <description><![CDATA[One or more snapshot IDs.]]></description>
+                </parameter>
+                <parameter name="ownerIds">
+                    <description><![CDATA[Returns the snapshots owned by the specified owner.]]></description>
+                </parameter>
+                <parameter name="restorableByUserIds">
+                    <description><![CDATA[One or more AWS accounts IDs that can create volumes from the snapshot.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="streamingStrategy">
+                    <description><![CDATA[Configure if repeatable streams should be used and their behaviour]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeStaleSecurityGroups">
+            <description><![CDATA[[EC2-VPC only] Describes the stale security group rules for security groups in a specified VPC.]]></description>
+            <parameters>
+                <parameter name="vpcId">
+                    <description><![CDATA[The ID of the VPC.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="streamingStrategy">
+                    <description><![CDATA[Configure if repeatable streams should be used and their behaviour]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeTags">
+            <description><![CDATA[Describes one or more of the tags for your EC2 resources.]]></description>
+            <parameters>
+                <parameter name="filters">
+                    <description><![CDATA[one or more filters]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeVolumeAttribute">
+            <description><![CDATA[Describes the specified attribute of the specified volume. You can specify only one attribute at a time.]]></description>
+            <parameters>
+                <parameter name="volumeId">
+                    <description><![CDATA[The ID of the volume.]]></description>
+                </parameter>
+                <parameter name="attributeName">
+                    <description><![CDATA[The attribute of the volume.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeVolumeStatus">
+            <description><![CDATA[Describes the status of the specified volumes. Volume status provides the result of the checks performed on your volumes to determine events that can impair the performance of your volumes. The performance of a volume can be affected if an issue occurs on the volume's underlying host. If the volume's underlying host experiences a power outage or system issue, after the system is restored, there could be data inconsistencies on the volume. Volume events notify you if this occurs. Volume actions notify you if any action needs to be taken in response to the event.]]></description>
+            <parameters>
+                <parameter name="volumeIds">
+                    <description><![CDATA[One or more volume IDs.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="streamingStrategy">
+                    <description><![CDATA[Configure if repeatable streams should be used and their behaviour]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeVolumes">
+            <description><![CDATA[Describes the specified EBS volumes. If you are describing a long list of volumes, you can paginate the output to make the list more manageable. The MaxResults parameter sets the maximum number of results returned in a single page. If the list of results exceeds your MaxResults value, then that number of results is returned along with a NextToken value that can be passed to a subsequent DescribeVolumes request to retrieve the remaining results.]]></description>
+            <parameters>
+                <parameter name="volumeIds">
+                    <description><![CDATA[One or more volume IDs.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="streamingStrategy">
+                    <description><![CDATA[Configure if repeatable streams should be used and their behaviour]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="describeVolumesModifications">
+            <description><![CDATA[Reports the current modification status of EBS volumes. Current-generation EBS volumes support modification of attributes including type, size, and (for io1 volumes) IOPS provisioning while either attached to or detached from an instance. Following an action from the API or the console to modify a volume, the status of the modification may be modifying, optimizing, completed, or failed. If a volume has never been modified, then certain elements of the returned VolumeModification objects are null.]]></description>
+            <parameters>
+                <parameter name="volumeIds">
+                    <description><![CDATA[One or more volume IDs for which in-progress modifications will be described.]]></description>
+                </parameter>
+                <parameter name="filters">
+                    <description><![CDATA[One or more filters.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="streamingStrategy">
+                    <description><![CDATA[Configure if repeatable streams should be used and their behaviour]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="detachNetworkInterface">
+            <description><![CDATA[Detaches a network interface from an instance.]]></description>
+            <parameters>
+                <parameter name="attachmentId">
+                    <description><![CDATA[The ID of the network interface.]]></description>
+                </parameter>
+                <parameter name="force">
+                    <description><![CDATA[Specifies whether to force a detachment.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="detachVolume">
+            <description><![CDATA[Detaches an EBS volume from an instance. Make sure to unmount any file systems on the device within your operating system before detaching the volume. Failure to do so can result in the volume becoming stuck in the busy state while detaching. If this happens, detachment can be delayed indefinitely until you unmount the volume, force detachment, reboot the instance, or all three. If an EBS volume is the root device of an instance, it can't be detached while the instance is running. To detach the root volume, stop the instance first. When a volume with an AWS Marketplace product code is detached from an instance, the product code is no longer associated with the instance.]]></description>
+            <parameters>
+                <parameter name="volumeId">
+                    <description><![CDATA[The ID of the volume.]]></description>
+                </parameter>
+                <parameter name="device">
+                    <description><![CDATA[The device name.]]></description>
+                </parameter>
+                <parameter name="force">
+                    <description><![CDATA[Forces detachment if the previous detachment attempt did not occur cleanly (for example, logging into an instance, unmounting the volume, and detaching normally).]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the instance.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="disassociateAddress">
+            <description><![CDATA[Disassociates an Elastic IP address from the instance or network interface it's associated with.]]></description>
+            <parameters>
+                <parameter name="associationId">
+                    <description><![CDATA[[EC2-VPC] The association ID. Required for EC2-VPC.]]></description>
+                </parameter>
+                <parameter name="publicIp">
+                    <description><![CDATA[[EC2-Classic] The Elastic IP address. Required for EC2-Classic.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="disassociateIamInstanceProfile">
+            <description><![CDATA[Disassociates an IAM instance profile from a running or stopped instance. Use DescribeIamInstanceProfileAssociations to get the association ID.]]></description>
+            <parameters>
+                <parameter name="associationId">
+                    <description><![CDATA[The ID of the IAM instance profile association.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="enableVolumeIo">
+            <description><![CDATA[Enables I/O operations for a volume that had I/O operations disabled because the data on the volume was potentially inconsistent.]]></description>
+            <parameters>
+                <parameter name="volumeId">
+                    <description><![CDATA[The ID of the volume.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="getConsoleOutput">
+            <description><![CDATA[Retrieves console output for the specified instance.]]></description>
+            <parameters>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the instance.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="getConsoleScreenshot">
+            <description><![CDATA[Retrieve a JPG-format screenshot of a running instance to help with troubleshooting. The returned content is Base64-encoded.]]></description>
+            <parameters>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the instance.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="getPasswordData">
+            <description><![CDATA[Retrieves the encrypted administrator password for an instance running Windows.]]></description>
+            <parameters>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the Windows instance.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="importKeyPair">
+            <description><![CDATA[Imports the public key from an RSA key pair that you created with a third-party tool. Compare this with CreateKeyPair, in which AWS creates the key pair and gives the keys to you (AWS keeps a copy of the public key). With ImportKeyPair, you create the key pair and give AWS just the public key. The private key is never transferred between you and AWS.]]></description>
+            <parameters>
+                <parameter name="keyName">
+                    <description><![CDATA[A unique name for the key pair.]]></description>
+                </parameter>
+                <parameter name="publicKeyMaterial">
+                    <description><![CDATA[The public key which must be base64-encoded.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="modifyImageAttribute">
+            <description><![CDATA[Modifies the specified attribute of the specified AMI. You can specify only one attribute at a time.]]></description>
+            <parameters>
+                <parameter name="imageId">
+                    <description><![CDATA[The ID of the AMI.]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[A new description for the AMI.]]></description>
+                </parameter>
+                <parameter name="attribute">
+                    <description><![CDATA[The name of the attribute to modify.]]></description>
+                </parameter>
+                <parameter name="operationType">
+                    <description><![CDATA[The operation type.]]></description>
+                </parameter>
+                <parameter name="launchPermissions">
+                    <description><![CDATA[A new launch permissions for the AMI.]]></description>
+                </parameter>
+                <parameter name="productCodes">
+                    <description><![CDATA[The DevPay product codes. After you add a product code to an AMI, it can't be removed.]]></description>
+                </parameter>
+                <parameter name="value">
+                    <description><![CDATA[The value of the attribute being modified.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="modifyInstanceAttribute">
+            <description><![CDATA[Modifies the specified attribute of the specified instance. You can specify only one attribute at a time. To modify some attributes, the instance must be stopped.]]></description>
+            <parameters>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the instance.]]></description>
+                </parameter>
+                <parameter name="attribute">
+                    <description><![CDATA[The name of the attribute.]]></description>
+                </parameter>
+                <parameter name="value">
+                    <description><![CDATA[A new value for the attribute.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="modifyNetworkInterfaceAttribute">
+            <description><![CDATA[Modifies the specified network interface attribute. You can specify only one attribute at a time. We have to be careful while using this operation. If we want to modify only "Description" attribute, then we have to pass only description along with networkInterfaceId. If we want to modify "AttachmentId" then only send AttachmentId and deleteOnTermination = false. If we want to modify "Groups" then we have to send groupSet along with networkInterfaceId.]]></description>
+            <parameters>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[The ID of the network interface.]]></description>
+                </parameter>
+                <parameter name="attachmentId">
+                    <description><![CDATA[The ID of the network interface attachment.]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[A description for the network interface.]]></description>
+                </parameter>
+                <parameter name="groups">
+                    <description><![CDATA[Changes the security groups for the network interface.The new set of groups you specify replaces the current set. You must specify at least one group, even if it's just the default security group in the VPC. You must specify the ID of the security group, not the name.]]></description>
+                </parameter>
+                <parameter name="deleteOnTermination">
+                    <description><![CDATA[Indicates whether the network interface is deleted when the instance is terminated.]]></description>
+                </parameter>
+                <parameter name="sourceDestCheck">
+                    <description><![CDATA[Indicates whether source/destination checking is enabled. A value of true means checking is enabled, and false means checking is disabled. This value must be false for a NAT instance to perform NAT.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="modifySnapshotAttribute">
+            <description><![CDATA[Adds or removes permission settings for the specified snapshot. You may add or remove specified AWS account IDs from a snapshot's list of create volume permissions, but you cannot do both in a single API call. If you need to both add and remove account IDs for a snapshot, you must use multiple API calls. Encrypted snapshots and snapshots with AWS Marketplace product codes cannot be made public. Snapshots encrypted with your default CMK cannot be shared with other accounts.]]></description>
+            <parameters>
+                <parameter name="snapshotId">
+                    <description><![CDATA[The ID of the snapshot.]]></description>
+                </parameter>
+                <parameter name="attribute">
+                    <description><![CDATA[The snapshot attribute to modify.]]></description>
+                </parameter>
+                <parameter name="operationType">
+                    <description><![CDATA[The type of operation to perform to the attribute.]]></description>
+                </parameter>
+                <parameter name="groupNames">
+                    <description><![CDATA[The group to modify for the snapshot.]]></description>
+                </parameter>
+                <parameter name="userIds">
+                    <description><![CDATA[The account ID to modify for the snapshot.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="modifyVolume">
+            <description><![CDATA[You can modify several parameters of an existing EBS volume, including volume size, volume type, and IOPS capacity. If your EBS volume is attached to a current-generation EC2 instance type, you may be able to apply these changes without stopping the instance or detaching the volume from it. When you complete a resize operation on your volume, you need to extend the volume's file-system size to take advantage of the new storage capacity.]]></description>
+            <parameters>
+                <parameter name="volumeId">
+                    <description><![CDATA[The ID of the volume to be modified.]]></description>
+                </parameter>
+                <parameter name="iops">
+                    <description><![CDATA[Target IOPS rate of the volume to be modified.]]></description>
+                </parameter>
+                <parameter name="size">
+                    <description><![CDATA[Target size in GiB of the volume to be modified.]]></description>
+                </parameter>
+                <parameter name="volumeType">
+                    <description><![CDATA[Target EBS volume type of the volume to be modified]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="modifyVolumeAttribute">
+            <description><![CDATA[Modifies a volume attribute. By default, all I/O operations for the volume are suspended when the data on the volume is determined to be potentially inconsistent, to prevent undetectable, latent data corruption. The I/O access to the volume can be resumed by first enabling I/O access and then checking the data consistency on your volume. You can change the default behavior to resume I/O operations. We recommend that you change this only for boot volumes or for volumes that are stateless or disposable.]]></description>
+            <parameters>
+                <parameter name="volumeId">
+                    <description><![CDATA[The ID of the volume.]]></description>
+                </parameter>
+                <parameter name="autoEnableIO">
+                    <description><![CDATA[Indicates whether the volume should be auto-enabled for I/O operations.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="monitorInstances">
+            <description><![CDATA[Enables detailed monitoring for a running instance. Otherwise, basic monitoring is enabled.]]></description>
+            <parameters>
+                <parameter name="instanceIds">
+                    <description><![CDATA[One or more instance IDs.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="moveAddressToVpc">
+            <description><![CDATA[Moves an Elastic IP address from the EC2-Classic platform to the EC2-VPC platform. The Elastic IP address must be allocated to your account for more than 24 hours, and it must not be associated with an instance.]]></description>
+            <parameters>
+                <parameter name="publicIp">
+                    <description><![CDATA[The Elastic IP address.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="rebootInstances">
+            <description><![CDATA[Requests a reboot of one or more instances. This operation is asynchronous; it only queues a request to reboot the specified instance(s). The operation will succeed if the instances are valid and belong to you. Requests to reboot terminated instances are ignored. If an instance does not cleanly shut down within four minutes, Amazon EC2 performs a hard reboot.]]></description>
+            <parameters>
+                <parameter name="instanceIds">
+                    <description><![CDATA[One or more instance IDs.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="releaseAddress">
+            <description><![CDATA[Releases the specified Elastic IP address. After releasing an Elastic IP address, it is released to the IP address pool and might be unavailable to you]]></description>
+            <parameters>
+                <parameter name="allocationId">
+                    <description><![CDATA[[EC2-VPC] The allocation ID. Required for EC2-VPC.]]></description>
+                </parameter>
+                <parameter name="publicIp">
+                    <description><![CDATA[[EC2-Classic] The Elastic IP address. Required for EC2-Classic.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="replaceIamInstanceProfileAssociation">
+            <description><![CDATA[Replaces an IAM instance profile for the specified running instance. You can use this action to change the IAM instance profile that's associated with an instance without having to disassociate the existing IAM instance profile first]]></description>
+            <parameters>
+                <parameter name="associationId">
+                    <description><![CDATA[The ID of the existing IAM instance profile association]]></description>
+                </parameter>
+                <parameter name="profileName">
+                    <description><![CDATA[The NAME of the instance profile to replace.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="reportInstanceStatus">
+            <description><![CDATA[Submits feedback about the status of an instance. The instance must be in the running state. If your experience with the instance differs from the instance status returned by DescribeInstanceStatus, use ReportInstanceStatus to report your experience with the instance. Amazon EC2 collects this information to improve the accuracy of status checks. Use of this action does not change the value returned by DescribeInstanceStatus.]]></description>
+            <parameters>
+                <parameter name="instanceIds">
+                    <description><![CDATA[One or more instance IDs.]]></description>
+                </parameter>
+                <parameter name="reasonCodes">
+                    <description><![CDATA[One or more reason codes that describes the health state of your instance.]]></description>
+                </parameter>
+                <parameter name="status">
+                    <description><![CDATA[The status of all instances listed.]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[Descriptive text about the health state of your instance.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="resetImageAttribute">
+            <description><![CDATA[Resets an attribute of an AMI to its default value.]]></description>
+            <parameters>
+                <parameter name="imageId">
+                    <description><![CDATA[The ID of the AMI.]]></description>
+                </parameter>
+                <parameter name="attribute">
+                    <description><![CDATA[The attribute to reset (currently you can only reset the launch permission attribute).]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="resetInstanceAttribute">
+            <description><![CDATA[Resets an attribute of an instance to its default value. To reset the kernel or ramdisk , the instance must be in a stopped state. To reset the sourceDestCheck , the instance can be either running or stopped. The sourceDestCheck attribute controls whether source/destination checking is enabled. The default value is true , which means checking is enabled. This value must be false for a NAT instance to perform NAT.]]></description>
+            <parameters>
+                <parameter name="instanceId">
+                    <description><![CDATA[The ID of the instance.]]></description>
+                </parameter>
+                <parameter name="attribute">
+                    <description><![CDATA[The attribute to reset.You can only reset the following attributes: kernel | ramdisk | sourceDestCheck. To change an instance attribute, use ModifyInstanceAttribute.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="resetNetworkInterfaceAttribute">
+            <description><![CDATA[Resets a network interface attribute. You can specify only one attribute at a time.]]></description>
+            <parameters>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[The ID of the network interface.]]></description>
+                </parameter>
+                <parameter name="sourceDestCheck">
+                    <description><![CDATA[The source/destination checking attribute. Resets the value to true.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="resetSnapshotAttribute">
+            <description><![CDATA[Resets permission settings for the specified snapshot.]]></description>
+            <parameters>
+                <parameter name="snapshotId">
+                    <description><![CDATA[The ID of the snapshot.]]></description>
+                </parameter>
+                <parameter name="attribute">
+                    <description><![CDATA[The attribute to reset.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="restoreAddressToClassic">
+            <description><![CDATA[Restores an Elastic IP address that was previously moved to the EC2-VPC platform back to the EC2-Classic platform.]]></description>
+            <parameters>
+                <parameter name="publicIp">
+                    <description><![CDATA[The Elastic IP address]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="revokeSecurityGroupEgress">
+            <description><![CDATA[[EC2-VPC only] Removes one or more egress rules from a security group for EC2-VPC.]]></description>
+            <parameters>
+                <parameter name="groupId">
+                    <description><![CDATA[The ID of the security group.]]></description>
+                </parameter>
+                <parameter name="cidrIp">
+                    <description><![CDATA[The CIDR IP address range.]]></description>
+                </parameter>
+                <parameter name="ipProtocol">
+                    <description><![CDATA[The IP protocol name or number.]]></description>
+                </parameter>
+                <parameter name="fromPort">
+                    <description><![CDATA[The start of port range for the TCP and UDP protocols, or an ICMP type number.]]></description>
+                </parameter>
+                <parameter name="toPort">
+                    <description><![CDATA[The end of port range for the TCP and UDP protocols, or an ICMP type number.]]></description>
+                </parameter>
+                <parameter name="ipPermissions">
+                    <description><![CDATA[A set of IP permissions.]]></description>
+                </parameter>
+                <parameter name="sourceSecurityGroupName">
+                    <description><![CDATA[The name of a destination security group.]]></description>
+                </parameter>
+                <parameter name="sourceSecurityGroupOwnerId">
+                    <description><![CDATA[The AWS account number for a destination security group.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="revokeSecurityGroupIngress">
+            <description><![CDATA[Removes one or more ingress rules from a security group.]]></description>
+            <parameters>
+                <parameter name="groupId">
+                    <description><![CDATA[The ID of the security group.]]></description>
+                </parameter>
+                <parameter name="groupName">
+                    <description><![CDATA[[EC2-Classic, default VPC] The name of the security group.]]></description>
+                </parameter>
+                <parameter name="cidrIp">
+                    <description><![CDATA[The CIDR IP address range.]]></description>
+                </parameter>
+                <parameter name="ipProtocol">
+                    <description><![CDATA[The IP protocol name (tcp, udp, icmp) or number.]]></description>
+                </parameter>
+                <parameter name="fromPort">
+                    <description><![CDATA[The start of port range for the TCP and UDP protocols, or an ICMP type number.]]></description>
+                </parameter>
+                <parameter name="toPort">
+                    <description><![CDATA[The end of port range for the TCP and UDP protocols, or an ICMP code number.]]></description>
+                </parameter>
+                <parameter name="ipPermissions">
+                    <description><![CDATA[A set of IP permissions.]]></description>
+                </parameter>
+                <parameter name="sourceSecurityGroupName">
+                    <description><![CDATA[[EC2-Classic, default VPC] The name of the source security group.]]></description>
+                </parameter>
+                <parameter name="sourceSecurityGroupOwnerId">
+                    <description><![CDATA[[EC2-Classic] The AWS account ID of the source security group, if the source security group is in a different account.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="runInstances">
+            <description><![CDATA[Launches the specified number of instances of an AMI for which you have permissions.]]></description>
+            <parameters>
+                <parameter name="imageId">
+                    <description><![CDATA[The ID of the AMI, which you can get by calling describe-images]]></description>
+                </parameter>
+                <parameter name="minCount">
+                    <description><![CDATA[The minimum no of instances to launch]]></description>
+                </parameter>
+                <parameter name="maxCount">
+                    <description><![CDATA[The maximum no of instances to launch]]></description>
+                </parameter>
+                <parameter name="securityGroups">
+                    <description><![CDATA[One or more security group names]]></description>
+                </parameter>
+                <parameter name="securityGroupIds">
+                    <description><![CDATA[One or more security group IDs.]]></description>
+                </parameter>
+                <parameter name="keyname">
+                    <description><![CDATA[The name of the key pair]]></description>
+                </parameter>
+                <parameter name="subnetId">
+                    <description><![CDATA[The ID of the subnet to launch the instance into.]]></description>
+                </parameter>
+                <parameter name="instanceType">
+                    <description><![CDATA[The instance type.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="startInstances">
+            <description><![CDATA[Starts an Amazon EBS-backed AMI that you've previously stopped.]]></description>
+            <parameters>
+                <parameter name="instanceIds">
+                    <description><![CDATA[One or more instance IDs.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="stopInstances">
+            <description><![CDATA[Stops an Amazon EBS-backed instance.]]></description>
+            <parameters>
+                <parameter name="instanceIds">
+                    <description><![CDATA[One or more instance IDs.]]></description>
+                </parameter>
+                <parameter name="force">
+                    <description><![CDATA[Forces the instances to stop.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="terminateInstances">
+            <description><![CDATA[Shuts down one or more instances. This operation is idempotent; if you terminate an instance more than once, each call succeeds. Terminated instances will remain visible after termination (approximately one hour).]]></description>
+            <parameters>
+                <parameter name="instanceIds">
+                    <description><![CDATA[One or more instance IDs.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="unassignIpv6Addresses">
+            <description><![CDATA[Unassigns one or more IPv6 addresses from a network interface.]]></description>
+            <parameters>
+                <parameter name="ipv6Addresses">
+                    <description><![CDATA[The IPv6 addresses to unassign from the network interface.]]></description>
+                </parameter>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[The ID of the network interface.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="unassignPrivateIpAddresses">
+            <description><![CDATA[Unassigns one or more secondary private IP addresses from a network interface.]]></description>
+            <parameters>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[The ID of the network interface.]]></description>
+                </parameter>
+                <parameter name="privateIpAddresses">
+                    <description><![CDATA[The secondary private IP addresses to unassign from the network interface. You can specify this option multiple times to unassign more than one IP address.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+        <operation name="unmonitorInstances">
+            <description><![CDATA[Disables detailed monitoring for a running instance.]]></description>
+            <parameters>
+                <parameter name="instanceIds">
+                    <description><![CDATA[One or more instance IDs.]]></description>
+                </parameter>
+                <parameter name="config-ref">
+                    <description><![CDATA[The name of the configuration to be used to execute this component]]></description>
+                </parameter>
+                <parameter name="target">
+                    <description><![CDATA[The name of a variable on which the operation's output will be placed]]></description>
+                </parameter>
+                <parameter name="targetValue">
+                    <description><![CDATA[An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable]]></description>
+                </parameter>
+                <parameter name="reconnectionStrategy">
+                    <description><![CDATA[A retry strategy in case of connectivity errors]]></description>
+                </parameter>
+            </parameters>
+        </operation>
+    </operations>
+    <sources/>
+    <types>
+        <type name="org.mule.extension.ec2.api.attributes.RequestIDAttribute">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="requestId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.Address">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="allocationId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="associationId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="domain">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="networkInterfaceOwnerId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="privateIpAddress">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="publicIp">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.AllocateAddressResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="allocationId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="domain">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="publicIp">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.AssignIpv6AddressesResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="assignedIpv6Addresses">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.AvailabilityZone">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="messages">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="regionName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="state">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="zoneName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.DescribeNetworkInterfaceAttributeResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="attachment">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="groups">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="sourceDestCheck">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.DescribeSnapshotAttributeResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="createVolumePermissions">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="productCodes">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="snapshotId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.DescribeVolumeAttributeResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="autoEnableIO">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="productCodes">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="volumeId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.Filter">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="filterName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="values">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="name">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.GetConsoleOutputResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="instanceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="output">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="timestamp">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.GetConsoleScreenshotResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="imageData">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.GetPasswordDataResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="instanceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="passwordData">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="timestamp">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.IamInstanceProfileAssociation">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="associationId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="iamInstanceProfile">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="state">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="timestamp">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.Image">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="architecture">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="blockDeviceMappings">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="creationDate">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="enaSupport">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="hypervisor">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="imageId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="imageLocation">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="imageOwnerAlias">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="imageType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="kernelId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="name">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ownerId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="platform">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="productCodes">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="public">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ramdiskId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="rootDeviceName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="rootDeviceType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="sriovNetSupport">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="state">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="stateReason">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tags">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="virtualizationType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.ImageAttribute">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="blockDeviceMappings">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="imageId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="kernelId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="launchPermissions">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="productCodes">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ramdiskId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="sriovNetSupport">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.ImportKeyPairResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="keyFingerprint">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="keyName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.InstanceAttribute">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="blockDeviceMappings">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="disableApiTermination">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ebsOptimized">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="enaSupport">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="groups">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceInitiatedShutdownBehavior">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="kernelId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="productCodes">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ramdiskId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="rootDeviceName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="sourceDestCheck">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="sriovNetSupport">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="userData">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.InstanceMonitoring">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="instanceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="monitoring">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.InstanceStateChange">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="currentState">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="previousState">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.InstanceStatus">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="availabilityZone">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="events">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceState">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceStatus">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="systemStatus">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.IpPermission">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="fromPort">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ipProtocol">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ipv4Ranges">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ipv6Ranges">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="prefixListIds">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="toPort">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="userIdGroupPairs">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.KeyPair">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="keyFingerprint">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="keyMaterial">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="keyName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.KeyPairInfo">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="keyFingerprint">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="keyName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.LaunchPermission">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="group">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="userId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.MoveAddressToVpcResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="allocationId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="status">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.NetworkInterface">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="association">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="attachment">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="availabilityZone">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="groups">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="interfaceType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ipv6Addresses">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="macAddress">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ownerId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="privateDnsName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="privateIpAddress">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="privateIpAddresses">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="requesterId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="requesterManaged">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="sourceDestCheck">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="status">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="subnetId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tagSet">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="vpcId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.PrivateIpAddressSpecification">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="primary">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="privateIpAddress">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.Region">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="endpoint">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="regionName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.Reservation">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="groupNames">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="groups">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instances">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ownerId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="requesterId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="reservationId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.RestoreAddressToClassicResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="publicIp">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="status">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.SecurityGroup">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="description">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="groupId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="groupName">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ipPermissions">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ipPermissionsEgress">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ownerId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tags">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="vpcId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.SecurityGroupReference">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="groupId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="referencingVpcId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="vpcPeeringConnectionId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.Snapshot">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="dataEncryptionKeyId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="description">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="encrypted">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="kmsKeyId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ownerAlias">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="ownerId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="progress">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="snapshotId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="startTime">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="state">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="stateMessage">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tags">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="volumeId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="volumeSize">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.Tag">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="key">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="value">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.TagDescription">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="key">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="resourceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="resourceType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="value">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.UnassignIpv6AddressesResult">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="networkInterfaceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="unassignedIpv6Addresses">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.Volume">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="attachments">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="availabilityZone">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="createTime">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="encrypted">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="iops">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="kmsKeyId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="size">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="snapshotId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="state">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="tags">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="volumeId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="volumeType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.VolumeAttachment">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="attachTime">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="deleteOnTermination">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="device">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="instanceId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="state">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="volumeId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+        <type name="org.mule.extension.ec2.api.model.VolumeModification">
+            <description><![CDATA[]]></description>
+            <parameters>
+                <parameter name="endTime">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="modificationState">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="originalIops">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="originalSize">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="originalVolumeType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="progress">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="startTime">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="statusMessage">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="targetIops">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="targetSize">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="targetVolumeType">
+                    <description><![CDATA[]]></description>
+                </parameter>
+                <parameter name="volumeId">
+                    <description><![CDATA[]]></description>
+                </parameter>
+            </parameters>
+        </type>
+    </types>
+</extension-documentation>

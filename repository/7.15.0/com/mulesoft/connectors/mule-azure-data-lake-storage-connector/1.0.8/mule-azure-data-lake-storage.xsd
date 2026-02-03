@@ -1,0 +1,1292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:mule="http://www.mulesoft.org/schema/mule/core" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" attributeFormDefault="unqualified" elementFormDefault="qualified">
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"></xs:import>
+  <xs:import namespace="http://www.springframework.org/schema/beans" schemaLocation="http://www.springframework.org/schema/beans/spring-beans.xsd"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/core" schemaLocation="http://www.mulesoft.org/schema/mule/core/current/mule.xsd"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/tls" schemaLocation="http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd"></xs:import>
+  <xs:complexType name="org.mule.connectors.restconnect.commons.api.proxy.HttpProxyConfig">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="xs:string" use="required" name="host"></xs:attribute>
+        <xs:attribute type="mule:substitutableInt" use="required" name="port"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="username"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="password"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="nonProxyHosts"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstract-shared-extension" abstract="true" name="abstract-proxy"></xs:element>
+  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" substitutionGroup="azure-data-lake-storage:abstract-proxy" name="proxy">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="azure-data-lake-storage:org.mule.connectors.restconnect.commons.api.proxy.HttpProxyConfig">
+          <xs:attribute type="xs:string" use="optional" name="name"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstract-shared-extension" name="config">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractExtensionType">
+          <xs:sequence minOccurs="1" maxOccurs="1">
+            <xs:element minOccurs="1" maxOccurs="1" ref="mule:abstractConnectionProvider"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:expiration-policy"></xs:element>
+          </xs:sequence>
+          <xs:attribute type="mule:expressionInt" use="optional" default="1" name="responseTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="MINUTES" name="responseTimeoutUnit"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" default="AUTO" name="streamingType"></xs:attribute>
+          <xs:attribute type="xs:string" use="required" name="name">
+            <xs:annotation>
+              <xs:documentation>The identifier of this element used to reference it in other components</xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="oauth-2-0-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element xmlns:tls="http://www.mulesoft.org/schema/mule/tls" minOccurs="0" maxOccurs="1" ref="tls:context"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="default-headers">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" minOccurs="0" maxOccurs="unbounded" ref="azure-data-lake-storage:abstract-default-header"></xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="default-query-params">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" minOccurs="0" maxOccurs="unbounded" ref="azure-data-lake-storage:abstract-default-query-param"></xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="proxy-config">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" base="azure-data-lake-storage:org.mule.connectors.restconnect.commons.api.proxy.HttpProxyConfig"></xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="1" maxOccurs="1" name="oauth-client-credentials">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension base="mule:abstractExtensionType">
+                    <xs:sequence></xs:sequence>
+                    <xs:attribute type="mule:expressionString" use="required" name="clientId">
+                      <xs:annotation>
+                        <xs:documentation>The OAuth client id as registered with the service provider</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="clientSecret">
+                      <xs:annotation>
+                        <xs:documentation>The OAuth client secret as registered with the service provider</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="optional" default="https://login.microsoftonline.com/{tenantId}/oauth2/v2.0/token" name="tokenUrl">
+                      <xs:annotation>
+                        <xs:documentation>The service provider's token endpoint URL</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="optional" default="https://storage.azure.com/.default" name="scopes">
+                      <xs:annotation>
+                        <xs:documentation>The OAuth scopes to be requested during the dance. If not provided, it will default to those in the annotation</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                  </xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="oauth-store-config">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension base="mule:abstractExtensionType">
+                    <xs:sequence></xs:sequence>
+                    <xs:attribute type="xs:string" use="optional" name="objectStore">
+                      <xs:annotation>
+                        <xs:documentation>A reference to the object store that should be used to store each resource owner id's data. If not specified, runtime will automatically provision the default one.</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                  </xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="optional" name="tlsContext"></xs:attribute>
+          <xs:attribute type="mule:substitutableName" use="optional" name="defaultHeaders"></xs:attribute>
+          <xs:attribute type="mule:substitutableName" use="optional" name="defaultQueryParams"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="30" name="connectionTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionTimeoutUnit"></xs:attribute>
+          <xs:attribute type="mule:substitutableBoolean" use="optional" default="true" name="usePersistentConnections"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="maxConnections"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="30" name="connectionIdleTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionIdleTimeoutUnit"></xs:attribute>
+          <xs:attribute type="xs:string" use="optional" name="proxyConfig"></xs:attribute>
+          <xs:attribute type="mule:substitutableBoolean" use="optional" default="false" name="streamResponse"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="responseBufferSize"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="baseUri"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" default="2018-11-09" name="xMsVersion"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="org.mule.connectors.restconnect.commons.api.request.RequestHeader">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="xs:string" use="required" name="key"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="value"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="azure-data-lake-storage:org.mule.connectors.restconnect.commons.api.request.RequestHeader" abstract="true" name="abstract-default-header"></xs:element>
+  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" substitutionGroup="azure-data-lake-storage:abstract-default-header" name="default-header">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="azure-data-lake-storage:org.mule.connectors.restconnect.commons.api.request.RequestHeader"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="org.mule.connectors.restconnect.commons.api.request.QueryParam">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="xs:string" use="required" name="key"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="value"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="azure-data-lake-storage:org.mule.connectors.restconnect.commons.api.request.QueryParam" abstract="true" name="abstract-default-query-param"></xs:element>
+  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" substitutionGroup="azure-data-lake-storage:abstract-default-query-param" name="default-query-param">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="azure-data-lake-storage:org.mule.connectors.restconnect.commons.api.request.QueryParam"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="shared-access-signature-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element xmlns:tls="http://www.mulesoft.org/schema/mule/tls" minOccurs="0" maxOccurs="1" ref="tls:context"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="default-headers">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" minOccurs="0" maxOccurs="unbounded" ref="azure-data-lake-storage:abstract-default-header"></xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="default-query-params">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" minOccurs="0" maxOccurs="unbounded" ref="azure-data-lake-storage:abstract-default-query-param"></xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="proxy-config">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" base="azure-data-lake-storage:org.mule.connectors.restconnect.commons.api.proxy.HttpProxyConfig"></xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="optional" name="tlsContext"></xs:attribute>
+          <xs:attribute type="mule:substitutableName" use="optional" name="defaultHeaders"></xs:attribute>
+          <xs:attribute type="mule:substitutableName" use="optional" name="defaultQueryParams"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="30" name="connectionTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionTimeoutUnit"></xs:attribute>
+          <xs:attribute type="mule:substitutableBoolean" use="optional" default="true" name="usePersistentConnections"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="maxConnections"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="30" name="connectionIdleTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionIdleTimeoutUnit"></xs:attribute>
+          <xs:attribute type="xs:string" use="optional" name="proxyConfig"></xs:attribute>
+          <xs:attribute type="mule:substitutableBoolean" use="optional" default="false" name="streamResponse"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="responseBufferSize"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="accountName"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="dnsSuffix"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="sasToken"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="shared-key-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element xmlns:tls="http://www.mulesoft.org/schema/mule/tls" minOccurs="0" maxOccurs="1" ref="tls:context"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="default-headers">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" minOccurs="0" maxOccurs="unbounded" ref="azure-data-lake-storage:abstract-default-header"></xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="default-query-params">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" minOccurs="0" maxOccurs="unbounded" ref="azure-data-lake-storage:abstract-default-query-param"></xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="proxy-config">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension xmlns:azure-data-lake-storage="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" base="azure-data-lake-storage:org.mule.connectors.restconnect.commons.api.proxy.HttpProxyConfig"></xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="optional" name="tlsContext"></xs:attribute>
+          <xs:attribute type="mule:substitutableName" use="optional" name="defaultHeaders"></xs:attribute>
+          <xs:attribute type="mule:substitutableName" use="optional" name="defaultQueryParams"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="30" name="connectionTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionTimeoutUnit"></xs:attribute>
+          <xs:attribute type="mule:substitutableBoolean" use="optional" default="true" name="usePersistentConnections"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="maxConnections"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="30" name="connectionIdleTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="connectionIdleTimeoutUnit"></xs:attribute>
+          <xs:attribute type="xs:string" use="optional" name="proxyConfig"></xs:attribute>
+          <xs:attribute type="mule:substitutableBoolean" use="optional" default="false" name="streamResponse"></xs:attribute>
+          <xs:attribute type="mule:substitutableInt" use="optional" default="-1" name="responseBufferSize"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="accountName"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="dnsSuffix"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="xMsVersion"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="accountKey"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CreateFileSystemType" substitutionGroup="mule:abstract-operator" name="create-file-system">
+    <xs:annotation>
+      <xs:documentation>Creates a file system on the Storage account.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="CreateFileSystemType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-query-params"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-headers"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="filesystem">
+          <xs:annotation>
+            <xs:documentation>The target file system.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="timeout">
+          <xs:annotation>
+            <xs:documentation>Optional. Timeout value expressed in seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsProperties">
+          <xs:annotation>
+            <xs:documentation>User-defined properties to store with the file or directory, in the format of a comma-separated list of name and value pairs, for example, 'n1=v1, n2=v2, ...', where each value is a Base64-encoded string.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsClientRequestId">
+          <xs:annotation>
+            <xs:documentation>A UUID recorded in the analytics logs for troubleshooting and correlation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="responseTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="responseTimeoutUnit"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" name="streamingType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CreateOrRenameType" substitutionGroup="mule:abstract-operator" name="create-or-rename">
+    <xs:annotation>
+      <xs:documentation>Creates or renames a path on the provided file system. It can be a file or a directory.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="CreateOrRenameType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-query-params"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-headers"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="fileSystem">
+          <xs:annotation>
+            <xs:documentation>Target file system.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="path">
+          <xs:annotation>
+            <xs:documentation>Target path.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="resource">
+          <xs:annotation>
+            <xs:documentation>Only required for creation. The value must be "file" or "directory".</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="continuation">
+          <xs:annotation>
+            <xs:documentation>Optional, when renaming a directory, the number of paths that are renamed with each invocation is limited.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="mode">
+          <xs:annotation>
+            <xs:documentation>Optional. Valid only when namespace is enabled. This parameter determines the behavior of the rename operation. The value must be "legacy" or "posix", and the default value is "posix".</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsRenameSource">
+          <xs:annotation>
+            <xs:documentation>An optional file or directory to rename. The value must have the following format:'/{filesystem}/{path}'. If "x-ms-properties" is specified, the properties overwrite the existing properties; otherwise, the existing properties are preserved. This value must be a URL percent-encoded string. Note that the string can contain only ASCII characters in the ISO-8859-1.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="timeout">
+          <xs:annotation>
+            <xs:documentation>Optional. Timeout value expressed in seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsClientRequestId">
+          <xs:annotation>
+            <xs:documentation>A UUID recorded in the analytics logs for troubleshooting and correlation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="cacheControl">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Cache-Control" response header for "Read file" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="contentEncoding">
+          <xs:annotation>
+            <xs:documentation>Specifies which content encodings are applied to the file. This value is returned to the client when the "Read File" operation is performed.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="contentLanguage">
+          <xs:annotation>
+            <xs:documentation>Optional. Specifies the natural language used by the intended audience for the file.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="contentDisposition">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Content-Disposition" response header for "Read file" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsCacheControl">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Cache-Control" response header for "Read File" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsContentType">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Content-Type" response header for "Read File" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsContentEncoding">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Content-Encoding" response header for "Read File" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsContentLanguage">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Content-Language" response header for "Read File" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsContentDisposition">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Content-Disposition" response header for "Read File" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsLeaseId">
+          <xs:annotation>
+            <xs:documentation>A lease ID for the path specified in the URI. The path to overwrite must have an active lease and the lease ID must match.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsSourceLeaseId">
+          <xs:annotation>
+            <xs:documentation>Optional for rename operations. A lease ID for the source path. The source path must have an active lease and the lease ID must match.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsProperties">
+          <xs:annotation>
+            <xs:documentation>User-defined properties to store with the file or directory, in the format of a comma-separated list of name and value pairs, for example, "n1=v1, n2=v2, ...", where each value is a Base64-encoded string.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsPermissions">
+          <xs:annotation>
+            <xs:documentation>Optional and only valid if Hierarchical Namespace is enabled for the account. Sets POSIX access permissions for the file owner, the file owning group, and others.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsUmask">
+          <xs:annotation>
+            <xs:documentation>Optional and only valid if Hierarchical Namespace is enabled for the account. When creating a file or directory and the parent folder does not have a default ACL, the umask restricts the permissions of the file or directory to be created.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value. Specify this header to perform the operation only if the resource's ETag matches the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifNoneMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value or the special wildcard ("*") value. Specify this header to perform the operation only if the resource's ETag does not match the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifModifiedSince">
+          <xs:annotation>
+            <xs:documentation>A date and time value. Specify this header to perform the operation only if the resource has been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifUnmodifiedSince">
+          <xs:annotation>
+            <xs:documentation>A date and time value. Specify this header to perform the operation only if the resource has not been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsSourceIfMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value. Specify this header to perform the rename operation only if the source's ETag matches the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsSourceIfNoneMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value or the special wildcard ("*") value. Specify this header to perform the rename operation only if the source's ETag does not match the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsSourceIfModifiedSince">
+          <xs:annotation>
+            <xs:documentation>A date and time value. Specify this header to perform the rename operation only if the source has been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsSourceIfUnmodifiedSince">
+          <xs:annotation>
+            <xs:documentation>A date and time value. Specify this header to perform the rename operation only if the source has not been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="responseTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="responseTimeoutUnit"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" name="streamingType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="DeleteFileSystemType" substitutionGroup="mule:abstract-operator" name="delete-file-system">
+    <xs:annotation>
+      <xs:documentation>Deletes a file system on the Storage account.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="DeleteFileSystemType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-query-params"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-headers"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="filesystem">
+          <xs:annotation>
+            <xs:documentation>Target file system.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="timeout">
+          <xs:annotation>
+            <xs:documentation>Optional. Timeout value expressed in seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifModifiedSince">
+          <xs:annotation>
+            <xs:documentation>Optional. A date and time value. Specify this header to perform the operation only if the resource has been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifUnmodifiedSince">
+          <xs:annotation>
+            <xs:documentation>Optional. A date and time value. Specify this header to perform the operation only if the resource has not been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsProperties">
+          <xs:annotation>
+            <xs:documentation>User-defined properties to store with the file or directory, in the format of a comma-separated list of name and value pairs, for example, 'n1=v1, n2=v2, ...', where each value is a Base64-encoded string.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsClientRequestId">
+          <xs:annotation>
+            <xs:documentation>A UUID recorded in the analytics logs for troubleshooting and correlation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="responseTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="responseTimeoutUnit"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" name="streamingType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="DeletePathType" substitutionGroup="mule:abstract-operator" name="delete-path">
+    <xs:annotation>
+      <xs:documentation>Deletes a path.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="DeletePathType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-query-params"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-headers"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="fileSystem">
+          <xs:annotation>
+            <xs:documentation>Target file system.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="path">
+          <xs:annotation>
+            <xs:documentation>Target path.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="continuation">
+          <xs:annotation>
+            <xs:documentation>When deleting a directory, the number of paths that are deleted with each invocation is limited.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="recursive">
+          <xs:annotation>
+            <xs:documentation>Required for directory only. If "true", all paths beneath the directory are deleted. If "false" and the directory is non-empty, an error occurs.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="timeout">
+          <xs:annotation>
+            <xs:documentation>Optional. Timeout value expressed in seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsClientRequestId">
+          <xs:annotation>
+            <xs:documentation>A UUID recorded in the analytics logs for troubleshooting and correlation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsLeaseId">
+          <xs:annotation>
+            <xs:documentation>A lease ID for the path specified in the URI. The path to overwrite must have an active lease and the lease ID must match.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value. Specify this header to perform the operation only if the resource's ETag matches the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifNoneMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value or the special wildcard ("*") value. Specify this header to perform the operation only if the resource's ETag does not match the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifModifiedSince">
+          <xs:annotation>
+            <xs:documentation>A date and time value. Specify this header to perform the operation only if the resource has been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifUnmodifiedSince">
+          <xs:annotation>
+            <xs:documentation>A date and time value. Specify this header to perform the operation only if the resource has not been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="responseTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="responseTimeoutUnit"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" name="streamingType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetPathPropertiesType" substitutionGroup="mule:abstract-operator" name="get-path-properties">
+    <xs:annotation>
+      <xs:documentation>Retrieves the properties of a path.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetPathPropertiesType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-query-params"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-headers"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="fileSystem">
+          <xs:annotation>
+            <xs:documentation>Target file system.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="path">
+          <xs:annotation>
+            <xs:documentation>Target path.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="action">
+          <xs:annotation>
+            <xs:documentation>Optional. If the value is "getStatus" only the system defined properties for the path are returned. If the value is "getAccessControl" the access control list is returned in the response headers (Hierarchical Namespace must be enabled for the account), otherwise the properties are returned.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="timeout">
+          <xs:annotation>
+            <xs:documentation>Optional. Timeout value expressed in seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="upn">
+          <xs:annotation>
+            <xs:documentation>Optional. Valid only when Hierarchical Namespace is enabled for the account. If "true", the user identity values returned in the Owner and Group fields of each list entry are transformed from Azure Active Directory Object IDs to User Principal Names. If "false", the values will be returned as Azure Active Directory Object IDs. The default value is false. Group and application Object IDs are not translated because they do not have unique friendly names.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsLeaseId">
+          <xs:annotation>
+            <xs:documentation>A lease ID for the path specified in the URI. The path to overwrite must have an active lease and the lease ID must match.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value. Specify this header to perform the operation only if the resource's ETag matches the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifNoneMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value or the special wildcard ("*") value. Specify this header to perform the operation only if the resource's ETag does not match the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifModifiedSince">
+          <xs:annotation>
+            <xs:documentation>Optional. A date and time value. Specify this header to perform the operation only if the resource has been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifUnmodifiedSince">
+          <xs:annotation>
+            <xs:documentation>Optional. A date and time value. Specify this header to perform the operation only if the resource has not been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsClientRequestId">
+          <xs:annotation>
+            <xs:documentation>A UUID recorded in the analytics logs for troubleshooting and correlation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="responseTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="responseTimeoutUnit"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" name="streamingType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="LeasePathType" substitutionGroup="mule:abstract-operator" name="lease-path">
+    <xs:annotation>
+      <xs:documentation>Create and manage a lease to restrict write and delete access to the path.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="LeasePathType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-query-params"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-headers"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="fileSystem">
+          <xs:annotation>
+            <xs:documentation>The target file system.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="path">
+          <xs:annotation>
+            <xs:documentation>Target path.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="xMsLeaseAction">
+          <xs:annotation>
+            <xs:documentation>The lease action, which can be: "acquire", "break", "change", "renew", and "release".</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsLeaseId">
+          <xs:annotation>
+            <xs:documentation>Required when "x-ms-lease-action" is "renew", "change", or "release". For the renew and release actions, this must match the current lease ID.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="xMsLeaseDuration">
+          <xs:annotation>
+            <xs:documentation>The lease duration is required to acquire a lease, and specifies the duration of the lease in seconds. The lease duration must be between 15 and 60 seconds or -1 for an infinite lease.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsProposedLeaseId">
+          <xs:annotation>
+            <xs:documentation>Required when "X-MS-Lease Action" is "acquire" or "change". A lease will be acquired with this lease ID if the operation is successful.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="timeout">
+          <xs:annotation>
+            <xs:documentation>Optional. Timeout value expressed in seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="xMsLeaseBreakPeriod">
+          <xs:annotation>
+            <xs:documentation>Optional. Breaks a lease, and specifies the break period duration of the lease in seconds. The lease break duration must be between 0 and 60 seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifMatch">
+          <xs:annotation>
+            <xs:documentation>Optional. An ETag value. Specify this header to perform the operation only if the resource's ETag matches the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifNoneMatch">
+          <xs:annotation>
+            <xs:documentation>Optional. An ETag value or the special wildcard ("*") value. Specify this header to perform the operation only if the resource's ETag does not match the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifModifiedSince">
+          <xs:annotation>
+            <xs:documentation>Optional. A date and time value. Specify this header to perform the operation only if the resource has been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifUnmodifiedSince">
+          <xs:annotation>
+            <xs:documentation>Optional. A date and time value. Specify this header to perform the operation only if the resource has not been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsClientRequestId">
+          <xs:annotation>
+            <xs:documentation>A UUID recorded in the analytics logs for troubleshooting and correlation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="responseTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="responseTimeoutUnit"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" name="streamingType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ListFileSystemsType" substitutionGroup="mule:abstract-operator" name="list-file-systems">
+    <xs:annotation>
+      <xs:documentation>Lists all the file systems on the account.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ListFileSystemsType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-query-params"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-headers"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="optional" name="continuation">
+          <xs:annotation>
+            <xs:documentation>The number of file systems returned with each invocation is limited. If the number of file systems to return exceeds this limit, a continuation token is returned in the response header x-ms-continuation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="maxResults">
+          <xs:annotation>
+            <xs:documentation>An optional value that specifies the maximum number of items to return. If omitted, or greater than 5,000, the response will include up to 5,000 items.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="prefix">
+          <xs:annotation>
+            <xs:documentation>Filters results to filesystems within the specified prefix.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="timeout">
+          <xs:annotation>
+            <xs:documentation>Optional. Timeout value expressed in seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsClientRequestId">
+          <xs:annotation>
+            <xs:documentation>A UUID recorded in the analytics logs for troubleshooting and correlation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="responseTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="responseTimeoutUnit"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" name="streamingType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ListPathsType" substitutionGroup="mule:abstract-operator" name="list-paths">
+    <xs:annotation>
+      <xs:documentation>List all paths of a file system.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ListPathsType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-query-params"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-headers"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="filesystem">
+          <xs:annotation>
+            <xs:documentation>The target file system.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="recursive">
+          <xs:annotation>
+            <xs:documentation>If "true", all paths are listed; otherwise, only paths at the root of the filesystem are listed. If "directory" is specified, the list only includes paths that share the same root.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="continuation">
+          <xs:annotation>
+            <xs:documentation>The number of paths returned with each invocation is limited. If the number of paths to return exceeds this limit, a continuation token is returned in the response header x-ms-continuation. When a continuation token is returned in the response, it must be specified in a subsequent invocation of the list operation to continue listing the paths.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="directory">
+          <xs:annotation>
+            <xs:documentation>Filters results to paths within the specified directory. An error occurs if the directory does not exist.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="maxResults">
+          <xs:annotation>
+            <xs:documentation>An optional value that specifies the maximum number of items to return. If omitted, or greater than 5,000, the response will include up to 5,000 items.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="timeout">
+          <xs:annotation>
+            <xs:documentation>Optional. Timeout value expressed in seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="upn">
+          <xs:annotation>
+            <xs:documentation>Optional. Valid only when Hierarchical Namespace is enabled for the account. If "true", the user identity values returned in the owner and group fields of each list entry will be transformed from Azure Active Directory Object IDs to User Principal Names. If "false", the values will be returned as Azure Active Directory Object IDs. The default value is false. Group and application Object IDs are not translated because they do not have unique friendly names.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsClientRequestId">
+          <xs:annotation>
+            <xs:documentation>A UUID recorded in the analytics logs for troubleshooting and correlation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="responseTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="responseTimeoutUnit"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" name="streamingType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ReadPathType" substitutionGroup="mule:abstract-operator" name="read-path">
+    <xs:annotation>
+      <xs:documentation>Read the contents of a file.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ReadPathType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-query-params"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-headers"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="fileSystem">
+          <xs:annotation>
+            <xs:documentation>Target file system.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="path">
+          <xs:annotation>
+            <xs:documentation>Target path.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="range">
+          <xs:annotation>
+            <xs:documentation>The HTTP range request header specifies one or more byte ranges of the resource to be retrieved.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="timeout">
+          <xs:annotation>
+            <xs:documentation>Optional. Timeout value expressed in seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsLeaseId">
+          <xs:annotation>
+            <xs:documentation>A lease ID for the path specified in the URI. The path to overwrite must have an active lease and the lease ID must match.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsRangeGetContentMd5">
+          <xs:annotation>
+            <xs:documentation>Optional. When this header is set to "true" and specified together with the Range header, the service returns the MD5 hash for the range, as long as the range is less than or equal to 4MB in size.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value. Specify this header to perform the operation only if the resource's ETag matches the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifNoneMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value or the special wildcard ("*") value. Specify this header to perform the operation only if the resource's ETag does not match the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifModifiedSince">
+          <xs:annotation>
+            <xs:documentation>A date and time value. Specify this header to perform the operation only if the resource has been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifUnmodifiedSince">
+          <xs:annotation>
+            <xs:documentation>A date and time value. Specify this header to perform the operation only if the resource has not been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsClientRequestId">
+          <xs:annotation>
+            <xs:documentation>A UUID recorded in the analytics logs for troubleshooting and correlation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="responseTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="responseTimeoutUnit"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" name="streamingType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UnauthorizeType" substitutionGroup="mule:abstract-operator" name="unauthorize">
+    <xs:annotation>
+      <xs:documentation>Deletes all the access token information of a given resource owner id so that it's impossible to execute any operation for that user without doing the authorization dance again</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="UnauthorizeType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1"></xs:sequence>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UpdatePathType" substitutionGroup="mule:abstract-operator" name="update-path">
+    <xs:annotation>
+      <xs:documentation>Uploads data to append to a file, flushes (writes) previously uploaded data to a file, sets properties for a file or directory, or sets access control for a file or directory.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="UpdatePathType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="content">
+            <xs:annotation>
+              <xs:documentation>The payload to upload.</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-query-params"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="custom-headers"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="fileSystem">
+          <xs:annotation>
+            <xs:documentation>Target file system.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="path">
+          <xs:annotation>
+            <xs:documentation>Target path.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="action">
+          <xs:annotation>
+            <xs:documentation>Action to perform, must be "append" or "flush".</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionLong" use="optional" default="0" name="position">
+          <xs:annotation>
+            <xs:documentation>Allows the caller to upload data in parallel and control the order in which it is appended to the file.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionLong" use="required" name="contentLength">
+          <xs:annotation>
+            <xs:documentation>Required for Append or Flush data. Must be 0 for Flush. Must be the length of the request content in bytes for Append.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="timeout">
+          <xs:annotation>
+            <xs:documentation>Optional. Timeout value expressed in seconds.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="close">
+          <xs:annotation>
+            <xs:documentation>Allow applications to receive notifications when files change.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="retainUncommittedData">
+          <xs:annotation>
+            <xs:documentation>Valid for flush operations. If true, uncommitted data is retained after the flush operation completes. Defaults to false.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="contentMd5">
+          <xs:annotation>
+            <xs:documentation>An MD5 hash of the request content. This header is valid on "Append" and "Flush" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsLeaseId">
+          <xs:annotation>
+            <xs:documentation>A lease ID for the path specified in the URI. The path to overwrite must have an active lease and the lease ID must match.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsCacheControl">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Cache-Control" response header for "Read File" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsContentType">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Content-Type" response header for "Read File" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsContentEncoding">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Content-Encoding" response header for "Read File" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsContentLanguage">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Content-Language" response header for "Read File" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsContentDisposition">
+          <xs:annotation>
+            <xs:documentation>The service stores this value and includes it in the "Content-Disposition" response header for "Read File" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsContentMd5">
+          <xs:annotation>
+            <xs:documentation>Optional and only valid for "Flush &amp;amp; Set Properties" operations. The service stores this value and includes it in the "Content-Md5" response header for "Read &amp;amp; Get Properties" operations.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsProperties">
+          <xs:annotation>
+            <xs:documentation>User-defined properties to store with the file or directory, in the format of a comma-separated list of name and value pairs, for example, "n1=v1, n2=v2, ...", where each value is a Base64-encoded string.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsPermissions">
+          <xs:annotation>
+            <xs:documentation>Optional and only valid if Hierarchical Namespace is enabled for the account. Sets POSIX access permissions for the file owner, the file owning group, and others.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsOwner">
+          <xs:annotation>
+            <xs:documentation>Optional and valid only for the setAccessControl Operation. Sets the owner of the file or directory.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsGroup">
+          <xs:annotation>
+            <xs:documentation>Optional and valid only for the setAccessControl operation. Sets the owner of the file or directory.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsAcl">
+          <xs:annotation>
+            <xs:documentation>Optional and valid only for the setAccessControl operation. Sets POSIX access control rights on files and directories.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value. Specify this header to perform the operation only if the resource's ETag matches the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifNoneMatch">
+          <xs:annotation>
+            <xs:documentation>An ETag value or the special wildcard ("*") value. Specify this header to perform the operation only if the resource's ETag does not match the value specified. The ETag must be specified in quotes.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifModifiedSince">
+          <xs:annotation>
+            <xs:documentation>A date and time value. Specify this header to perform the operation only if the resource has been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="ifUnmodifiedSince">
+          <xs:annotation>
+            <xs:documentation>A date and time value. Specify this header to perform the operation only if the resource has not been modified since the specified date and time.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="xMsClientRequestId">
+          <xs:annotation>
+            <xs:documentation>A UUID recorded in the analytics logs for troubleshooting and correlation.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="responseTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="responseTimeoutUnit"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/azure-data-lake-storage" type="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType" use="optional" name="streamingType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="java.util.concurrent.TimeUnitEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NANOSECONDS"></xs:enumeration>
+          <xs:enumeration value="MICROSECONDS"></xs:enumeration>
+          <xs:enumeration value="MILLISECONDS"></xs:enumeration>
+          <xs:enumeration value="SECONDS"></xs:enumeration>
+          <xs:enumeration value="MINUTES"></xs:enumeration>
+          <xs:enumeration value="HOURS"></xs:enumeration>
+          <xs:enumeration value="DAYS"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="org.mule.connectors.restconnect.commons.api.configuration.StreamingTypeEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="AUTO"></xs:enumeration>
+          <xs:enumeration value="ALWAYS"></xs:enumeration>
+          <xs:enumeration value="NEVER"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+</xs:schema>

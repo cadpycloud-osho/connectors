@@ -1,0 +1,1878 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:mule="http://www.mulesoft.org/schema/mule/core" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.mulesoft.org/schema/mule/google-ad-manager" attributeFormDefault="unqualified" elementFormDefault="qualified">
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"></xs:import>
+  <xs:import namespace="http://www.springframework.org/schema/beans" schemaLocation="http://www.springframework.org/schema/beans/spring-beans.xsd"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/core" schemaLocation="http://www.mulesoft.org/schema/mule/core/current/mule.xsd"></xs:import>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstract-shared-extension" name="config">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractExtensionType">
+          <xs:annotation>
+            <xs:documentation>Default configuration</xs:documentation>
+          </xs:annotation>
+          <xs:sequence minOccurs="1" maxOccurs="1">
+            <xs:element minOccurs="1" maxOccurs="1" ref="mule:abstractConnectionProvider"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:expiration-policy"></xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="required" name="name">
+            <xs:annotation>
+              <xs:documentation>The identifier of this element used to reference it in other components</xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="oauth-2-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:pooling-profile"></xs:element>
+          </xs:sequence>
+          <xs:attribute type="mule:expressionString" use="optional" default="https://accounts.google.com/o/oauth2/token" name="tokenServerUrl"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="applicationName"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" default="https://ads.google.com/" name="endpoint"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="networkCode"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="refreshToken"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="clientId"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="clientSecret"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="service-account-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:pooling-profile"></xs:element>
+          </xs:sequence>
+          <xs:attribute type="mule:expressionString" use="optional" default="https://accounts.google.com/o/oauth2/token" name="tokenServerUrl"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="applicationName"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="optional" default="https://ads.google.com/" name="endpoint"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="networkCode"></xs:attribute>
+          <xs:attribute type="mule:expressionString" use="required" name="jsonKeyFilePath"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CreateType" substitutionGroup="mule:abstract-operator" name="create">
+    <xs:annotation>
+      <xs:documentation>Create Objects on a service.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="CreateType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="objects">
+            <xs:annotation>
+              <xs:documentation>List&lt;Object&gt; Objects to be created (different depending on the service chosen)</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="selector">
+          <xs:annotation>
+            <xs:documentation>the type of object being created (see CreateSelector)</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CreateReportType" substitutionGroup="mule:abstract-operator" name="create-report">
+    <xs:annotation>
+      <xs:documentation>Creates a Report with the given parameters.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="CreateReportType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" type="org.mule.extension.google.adm.api.selectors.DownloadReportMethodEnumType" use="required" name="createReportMethod">
+          <xs:annotation>
+            <xs:documentation>whether sync (wait for report to be created) or async (refer to &lt;a href="#_get_report_job_status"&gt;Get Report Job Status&lt;/a&gt;)</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="dimensions">
+          <xs:annotation>
+            <xs:documentation>comma-delimited dimensions list</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="columns">
+          <xs:annotation>
+            <xs:documentation>Comma-delimited columns list</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="dimensionAttributes">
+          <xs:annotation>
+            <xs:documentation>comma-delimited dimension attributes list</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionDateTime" use="required" name="startDate">
+          <xs:annotation>
+            <xs:documentation>the start of the Report date</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionDateTime" use="required" name="endDate">
+          <xs:annotation>
+            <xs:documentation>the end of the report date</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="DownloadReportType" substitutionGroup="mule:abstract-operator" name="download-report">
+    <xs:annotation>
+      <xs:documentation>Download a Report from the Google Ad Manager service.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="DownloadReportType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="report-job-wrapper">
+            <xs:annotation>
+              <xs:documentation>the Report Job wrapper for which the download needs to be generated</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="optional" default="XML" name="exportFormat">
+          <xs:annotation>
+            <xs:documentation>the format in which the document should be produced</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="outputMimeType">
+          <xs:annotation>
+            <xs:documentation>The mime type of the payload that this operation outputs.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="outputEncoding">
+          <xs:annotation>
+            <xs:documentation>The encoding of the payload that this operation outputs.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetType" substitutionGroup="mule:abstract-operator" name="get">
+    <xs:annotation>
+      <xs:documentation>Gets a object(s) depending on the service chosen.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="selector">
+          <xs:annotation>
+            <xs:documentation>the object that will be retrieved</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetAvailabilityForecastType" substitutionGroup="mule:abstract-operator" name="get-availability-forecast">
+    <xs:annotation>
+      <xs:documentation>Retrieve the Availability Forecast for the given prospective Line Item.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetAvailabilityForecastType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="prospective-line-item">
+            <xs:annotation>
+              <xs:documentation>the prospective Line Item to retrieve the Availability Forecast for</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="forecast-breakdown-options-wrapper">
+            <xs:annotation>
+              <xs:documentation>the forecast breakdown configuration</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:org.mule.extension.google.adm.api.wrappers.ForecastBreakdownOptionsWrapper"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="includeTargetingCriteriaBreakdown">
+          <xs:annotation>
+            <xs:documentation>boolean to include or not targeting criteria breakdown</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="includeContendingLineItems">
+          <xs:annotation>
+            <xs:documentation>boolean to include or not contending Line Items</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="forecastBreakdownOptionsWrapper">
+          <xs:annotation>
+            <xs:documentation>the forecast breakdown configuration</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.AppliedLabel">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="isNegated"></xs:attribute>
+        <xs:attribute type="mule:expressionLong" use="optional" name="labelId"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.AppliedLabel" abstract="true" name="abstract-applied-label"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-applied-label" name="applied-label">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.AppliedLabel"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.CreativePlaceholder" abstract="true" name="abstract-creative-placeholder"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-creative-placeholder" name="creative-placeholder">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.CreativePlaceholder"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.Size">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionInt" use="optional" name="height"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="isAspectRatio"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="width"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.CreativePlaceholder">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="applied-labels">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-applied-label"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="companions">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-creative-placeholder"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="effective-applied-labels">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-applied-label"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="size">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.Size"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="appliedLabels"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="companions"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="creativeSizeType"></xs:attribute>
+        <xs:attribute type="mule:expressionLong" use="optional" name="creativeTemplateId"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="effectiveAppliedLabels"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="expectedCreativeCount"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="isAmpOnly"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="size"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="targetingName"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.ContentMetadataKeyHierarchyTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="custom-targeting-value-ids">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="custom-targeting-value-id">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionLong" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="customTargetingValueIds"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.ContentMetadataKeyHierarchyTargeting" abstract="true" name="abstract-content-metadata-key-hierarchy-targeting"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-content-metadata-key-hierarchy-targeting" name="content-metadata-key-hierarchy-targeting">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.ContentMetadataKeyHierarchyTargeting"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.ContentTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="excluded-content-ids">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="excluded-content-id">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionLong" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="excluded-content-metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-content-metadata-key-hierarchy-targeting"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="excluded-video-content-bundle-ids">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="excluded-video-content-bundle-id">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionLong" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-content-ids">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="targeted-content-id">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionLong" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-content-metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-content-metadata-key-hierarchy-targeting"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-video-content-bundle-ids">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="targeted-video-content-bundle-id">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionLong" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="excludedContentIds"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="excludedContentMetadata"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="excludedVideoContentBundleIds"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedContentIds"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedContentMetadata"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedVideoContentBundleIds"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.CustomCriteriaSet">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionList" use="optional" name="children"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="logicalOperator"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.Date">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionInt" use="optional" name="day"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="month"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="year"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.DateTime">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="date">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.Date"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="optional" name="date"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="hour"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="minute"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="second"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="timeZoneId"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.DateTimeRange">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="end-date-time">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DateTime"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="start-date-time">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DateTime"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="optional" name="endDateTime"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="startDateTime"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DateTimeRange" abstract="true" name="abstract-date-time-range"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-date-time-range" name="date-time-range">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DateTimeRange"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.DateTimeRangeTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-date-time-ranges">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-date-time-range"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedDateTimeRanges"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.TimeOfDay">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionInt" use="optional" name="hour"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="minute"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.DayPart">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="end-time">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.TimeOfDay"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="start-time">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.TimeOfDay"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="optional" name="dayOfWeek"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="endTime"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="startTime"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DayPart" abstract="true" name="abstract-day-part"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-day-part" name="day-part">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DayPart"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.DayPartTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="day-parts">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-day-part"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="dayParts"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="timeZone"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.Location">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionInt" use="optional" name="canonicalParentId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="displayName"></xs:attribute>
+        <xs:attribute type="mule:expressionLong" use="optional" name="id"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="type"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.Location" abstract="true" name="abstract-location"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-location" name="location">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.Location"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.GeoTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="excluded-locations">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-location"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-locations">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-location"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="excludedLocations"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedLocations"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.AdUnitTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionString" use="optional" name="adUnitId"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="includeDescendants"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.AdUnitTargeting" abstract="true" name="abstract-ad-unit-targeting"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-ad-unit-targeting" name="ad-unit-targeting">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.AdUnitTargeting"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.InventoryTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="excluded-ad-units">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-ad-unit-targeting"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-ad-units">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-ad-unit-targeting"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-placement-ids">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="targeted-placement-id">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionLong" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="excludedAdUnits"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedAdUnits"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedPlacementIds"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.MobileApplicationTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="mobile-application-ids">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="mobile-application-id">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionLong" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="isTargeted"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="mobileApplicationIds"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.RequestPlatformTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedRequestPlatforms"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.Technology">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionLong" use="optional" name="id"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="name"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.Technology" abstract="true" name="abstract-technology"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-technology" name="technology">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.Technology"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.BandwidthGroupTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="bandwidth-groups">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="bandwidthGroups"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="isTargeted"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.BrowserLanguageTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="browser-languages">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="browserLanguages"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="isTargeted"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.BrowserTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="browsers">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="browsers"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="isTargeted"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.DeviceCapabilityTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="excluded-device-capabilities">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-device-capabilities">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="excludedDeviceCapabilities"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedDeviceCapabilities"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.DeviceCategoryTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="excluded-device-categories">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-device-categories">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="excludedDeviceCategories"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedDeviceCategories"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.DeviceManufacturerTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="device-manufacturers">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="deviceManufacturers"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="isTargeted"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.MobileCarrierTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="mobile-carriers">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="isTargeted"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="mobileCarriers"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.MobileDeviceSubmodelTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="excluded-mobile-device-submodels">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-mobile-device-submodels">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="excludedMobileDeviceSubmodels"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedMobileDeviceSubmodels"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.MobileDeviceTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="excluded-mobile-devices">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-mobile-devices">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="excludedMobileDevices"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedMobileDevices"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.OperatingSystemTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="operating-systems">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="isTargeted"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="operatingSystems"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.OperatingSystemVersionTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="excluded-operating-system-versions">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-operating-system-versions">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-technology"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="excludedOperatingSystemVersions"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedOperatingSystemVersions"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.TechnologyTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="bandwidth-group-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.BandwidthGroupTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="browser-language-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.BrowserLanguageTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="browser-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.BrowserTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="device-capability-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DeviceCapabilityTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="device-category-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DeviceCategoryTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="device-manufacturer-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DeviceManufacturerTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="mobile-carrier-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.MobileCarrierTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="mobile-device-submodel-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.MobileDeviceSubmodelTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="mobile-device-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.MobileDeviceTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="operating-system-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.OperatingSystemTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="operating-system-version-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.OperatingSystemVersionTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="optional" name="bandwidthGroupTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="browserLanguageTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="browserTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="deviceCapabilityTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="deviceCategoryTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="deviceManufacturerTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="mobileCarrierTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="mobileDeviceSubmodelTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="mobileDeviceTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="operatingSystemTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="operatingSystemVersionTargeting"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.UserDomainTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="domains">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="domain">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="domains"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="targeted"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.VideoPosition">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionInt" use="optional" name="midrollIndex"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="positionType"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.VideoPositionWithinPod">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionInt" use="optional" name="index"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.VideoPositionTarget">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="video-position">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.VideoPosition"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="video-position-within-pod">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.VideoPositionWithinPod"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionLong" use="optional" name="adSpotId"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="videoBumperType"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="videoPosition"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="videoPositionWithinPod"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.VideoPositionTarget" abstract="true" name="abstract-video-position-target"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-video-position-target" name="video-position-target">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.VideoPositionTarget"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.VideoPositionTargeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="targeted-positions">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-video-position-target"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="targetedPositions"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.Targeting">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="content-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.ContentTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="custom-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.CustomCriteriaSet"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="date-time-range-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DateTimeRangeTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="day-part-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DayPartTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="geo-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.GeoTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="inventory-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.InventoryTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="mobile-application-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.MobileApplicationTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="request-platform-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.RequestPlatformTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="technology-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.TechnologyTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="user-domain-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.UserDomainTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="video-position-targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.VideoPositionTargeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="optional" name="contentTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="customTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="dateTimeRangeTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="dayPartTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="geoTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="inventoryTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="mobileApplicationTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="requestPlatformTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="technologyTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="userDomainTargeting"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="videoPositionTargeting"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.ForecastBreakdownTarget">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="creative">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.CreativePlaceholder"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="targeting">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.Targeting"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="optional" name="creative"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="name"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="targeting"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.ForecastBreakdownTarget" abstract="true" name="abstract-forecast-breakdown-target"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-forecast-breakdown-target" name="forecast-breakdown-target">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.ForecastBreakdownTarget"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" type="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DateTime" abstract="true" name="abstract-date-time"></xs:element>
+  <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" substitutionGroup="google-ad-manager:abstract-date-time" name="date-time">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.DateTime"></xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.ForecastBreakdownOptions">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="targets">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-forecast-breakdown-target"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="time-windows">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" minOccurs="0" maxOccurs="unbounded" ref="google-ad-manager:abstract-date-time"></xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionList" use="optional" name="targets"></xs:attribute>
+        <xs:attribute type="mule:expressionList" use="optional" name="timeWindows"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="org.mule.extension.google.adm.api.wrappers.ForecastBreakdownOptionsWrapper">
+    <xs:annotation>
+      <xs:documentation>the forecast breakdown configuration</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="forecast-breakdown-options">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.ForecastBreakdownOptions"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="optional" name="forecastBreakdownOptions"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetAvailabilityForecastByIdType" substitutionGroup="mule:abstract-operator" name="get-availability-forecast-by-id">
+    <xs:annotation>
+      <xs:documentation>Retrieve the Availability Forecast for the given prospective Line Item ID.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetAvailabilityForecastByIdType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="forecast-breakdown-options-wrapper">
+            <xs:annotation>
+              <xs:documentation>the forecast breakdown configuration</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:org.mule.extension.google.adm.api.wrappers.ForecastBreakdownOptionsWrapper"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionLong" use="required" name="lineItemId">
+          <xs:annotation>
+            <xs:documentation>the prospective Line Item ID for retrieve the Availability Forecast</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="includeTargetingCriteriaBreakdown">
+          <xs:annotation>
+            <xs:documentation>boolean for include or not targeting criteria breakdown</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="includeContendingLineItems">
+          <xs:annotation>
+            <xs:documentation>boolean for include or not contending Line Items</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="forecastBreakdownOptionsWrapper">
+          <xs:annotation>
+            <xs:documentation>the forecast breakdown configuration</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetByStatementType" substitutionGroup="mule:abstract-operator" name="get-by-statement">
+    <xs:annotation>
+      <xs:documentation>Retrieve object(s) that match the query.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetByStatementType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="query-params">
+            <xs:annotation>
+              <xs:documentation>the query parameters to filter the objects, these parameters should match the promised parameters specified in the &lt;code&gt;queryString&lt;/code&gt; parameter</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="xs:string" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="selector">
+          <xs:annotation>
+            <xs:documentation>the object that will be retrieved</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="queryString">
+          <xs:annotation>
+            <xs:documentation>the query string to filter the objects The query string is written as &lt;strong&gt;id=:id&lt;/strong&gt;, in turns the &lt;code&gt;queryParams&lt;/code&gt; must contain the parameter specified (e.g. :id)</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="queryParams">
+          <xs:annotation>
+            <xs:documentation>the query parameters to filter the objects, these parameters should match the promised parameters specified in the &lt;code&gt;queryString&lt;/code&gt; parameter</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="ASC" name="queryOrder">
+          <xs:annotation>
+            <xs:documentation>the order in which the results will be retrieved</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="0" name="queryOffset">
+          <xs:annotation>
+            <xs:documentation>the query offset for the statement</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetCustomFieldOptionType" substitutionGroup="mule:abstract-operator" name="get-custom-field-option">
+    <xs:annotation>
+      <xs:documentation>Gets a Custom Field with the given Custom field Option ID.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetCustomFieldOptionType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionLong" use="required" name="customFieldOptionId">
+          <xs:annotation>
+            <xs:documentation>the ID of the Custom field Option</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetDeliveryForecastType" substitutionGroup="mule:abstract-operator" name="get-delivery-forecast">
+    <xs:annotation>
+      <xs:documentation>Retrieve the Delivery Forecast for the given prospective Line Items.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetDeliveryForecastType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="prospective-line-item-wrappers">
+            <xs:annotation>
+              <xs:documentation>list of prospective Line Items for the Delivery Forecast</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="optional" name="ignoredLineItems">
+          <xs:annotation>
+            <xs:documentation>comma-delimited list of IDs for the Line Items to ignore</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetDeliveryForecastByIdsType" substitutionGroup="mule:abstract-operator" name="get-delivery-forecast-by-ids">
+    <xs:annotation>
+      <xs:documentation>Retrieve the Delivery Forecast for the given prospective Line Item IDs.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetDeliveryForecastByIdsType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="Selected_Ids"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="Ignored_Ids"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetReportDownloadUrlType" substitutionGroup="mule:abstract-operator" name="get-report-download-url">
+    <xs:annotation>
+      <xs:documentation>Gets the URL containing the Report generated.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetReportDownloadUrlType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="report-download-options-wrapper">
+            <xs:annotation>
+              <xs:documentation>&lt;a href= "https://developers.google.com/doubleclick-publishers/docs/reference/v201902/ReportService.ReportDownloadOptions"&gt;Report Download Options&lt;/a&gt; a POJO containing the report download options</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:org.mule.extension.google.adm.api.wrappers.ReportDownloadOptionsWrapper"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionLong" use="required" name="reportJobId">
+          <xs:annotation>
+            <xs:documentation>the Report Job ID (refer to &lt;a href="#_create_report"&gt;Create Report&lt;/a&gt;)</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="reportDownloadOptionsWrapper">
+          <xs:annotation>
+            <xs:documentation>&lt;a href= "https://developers.google.com/doubleclick-publishers/docs/reference/v201902/ReportService.ReportDownloadOptions"&gt;Report Download Options&lt;/a&gt; a POJO containing the report download options</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="outputMimeType">
+          <xs:annotation>
+            <xs:documentation>The mime type of the payload that this operation outputs.</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="com.google.api.ads.admanager.axis.v201902.ReportDownloadOptions">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="xs:string" use="optional" name="exportFormat"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="includeReportProperties"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="includeTotalsRow"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" name="useGzipCompression"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="org.mule.extension.google.adm.api.wrappers.ReportDownloadOptionsWrapper">
+    <xs:annotation>
+      <xs:documentation>&lt;a href= "https://developers.google.com/doubleclick-publishers/docs/reference/v201902/ReportService.ReportDownloadOptions"&gt;Report Download Options&lt;/a&gt; a POJO containing the report download options</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" name="report-download-options">
+            <xs:complexType>
+              <xs:complexContent>
+                <xs:extension xmlns:google-ad-manager="http://www.mulesoft.org/schema/mule/google-ad-manager" base="google-ad-manager:com.google.api.ads.admanager.axis.v201902.ReportDownloadOptions"></xs:extension>
+              </xs:complexContent>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="xs:string" use="optional" name="reportDownloadOptions"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetReportJobStatusType" substitutionGroup="mule:abstract-operator" name="get-report-job-status">
+    <xs:annotation>
+      <xs:documentation>Gets the status of a created Report Job (usually used in conjunction with &lt;a href="#_create_report"&gt;Create Report&lt;/a&gt; with org.mule.extension.google.adm.api.selectors.DownloadReportMethod set as Async).</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetReportJobStatusType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionLong" use="required" name="reportJobId">
+          <xs:annotation>
+            <xs:documentation>the ID of the Report Job</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="PerformType" substitutionGroup="mule:abstract-operator" name="perform">
+    <xs:annotation>
+      <xs:documentation>Perform action onto objects.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="PerformType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="query-params">
+            <xs:annotation>
+              <xs:documentation>the query parameters to filter the objects, these parameters should match the promised parameters specified in the queryString parameter</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="xs:string" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="queryString">
+          <xs:annotation>
+            <xs:documentation>the query string to filter the objects the query string is written as &lt;strong&gt;id=:id&lt;/strong&gt;, in turns the queryParams must contain the parameter specified (e.g. :id)</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="queryParams">
+          <xs:annotation>
+            <xs:documentation>the query parameters to filter the objects, these parameters should match the promised parameters specified in the queryString parameter</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="Service"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="Action"></xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="SelectPqlType" substitutionGroup="mule:abstract-operator" name="select-pql">
+    <xs:annotation>
+      <xs:documentation>Method for executing a PQL (Publisher-Query-Language) select statement to retrieve data from Google Ad Manager.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="SelectPqlType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="query-params">
+            <xs:annotation>
+              <xs:documentation>the query parameters to filter the objects, these parameters should match the promised parameters specified in the queryString parameter</xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="xs:string" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="optional" default="*" name="selectCols">
+          <xs:annotation>
+            <xs:documentation>a comma-delimited list of columns to be selected, if it's left blank or an asterisk ('*') is used every column will be returned</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="fromTable">
+          <xs:annotation>
+            <xs:documentation>the name of the table from which the data will be obtained</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="queryString">
+          <xs:annotation>
+            <xs:documentation>the query string to filter the objects The query string is written as &lt;strong&gt;id=:id&lt;/strong&gt;, in turns the queryParams must contain the parameter specified (e.g. :id)</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="queryParams">
+          <xs:annotation>
+            <xs:documentation>the query parameters to filter the objects, these parameters should match the promised parameters specified in the queryString parameter</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="ASC" name="queryOrder">
+          <xs:annotation>
+            <xs:documentation>the order in which the results will be retrieved</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" default="0" name="queryOffset">
+          <xs:annotation>
+            <xs:documentation>the query limit for the statement</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/google-ad-manager" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UpdateType" substitutionGroup="mule:abstract-operator" name="update">
+    <xs:annotation>
+      <xs:documentation>Update a list of Objects.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="UpdateType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="objects">
+            <xs:annotation>
+              <xs:documentation>List&lt;Object&gt; Objects to be updated (different depending on the service chosen)</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="selector">
+          <xs:annotation>
+            <xs:documentation>the update operation to be performed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="org.mule.extension.google.adm.api.selectors.DownloadReportMethodEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="SYNC"></xs:enumeration>
+          <xs:enumeration value="ASYNC"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+</xs:schema>

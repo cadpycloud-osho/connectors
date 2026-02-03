@@ -1,0 +1,1558 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:mule="http://www.mulesoft.org/schema/mule/core" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.mulesoft.org/schema/mule/microsoftTeams" attributeFormDefault="unqualified" elementFormDefault="qualified">
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"></xs:import>
+  <xs:import namespace="http://www.springframework.org/schema/beans" schemaLocation="http://www.springframework.org/schema/beans/spring-beans.xsd"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/core" schemaLocation="http://www.mulesoft.org/schema/mule/core/current/mule.xsd"></xs:import>
+  <xs:import namespace="http://www.mulesoft.org/schema/mule/tls" schemaLocation="http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd"></xs:import>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstract-shared-extension" name="authorization-code-config">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractExtensionType">
+          <xs:sequence minOccurs="1" maxOccurs="1">
+            <xs:element minOccurs="1" maxOccurs="1" ref="mule:abstractConnectionProvider"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:expiration-policy"></xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="required" name="name">
+            <xs:annotation>
+              <xs:documentation>The identifier of this element used to reference it in other components</xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="60" name="readTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="readTimeoutTimeUnit"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="oauth-authorization-code-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element xmlns:tls="http://www.mulesoft.org/schema/mule/tls" minOccurs="0" maxOccurs="1" ref="tls:context"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="proxy-configuration">
+              <xs:annotation>
+                <xs:documentation>Proxy configuration for the connector.</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension xmlns:microsoftTeams="http://www.mulesoft.org/schema/mule/microsoftTeams" base="microsoftTeams:com.mulesoft.connector.microsoft.teams.api.ProxyConfiguration"></xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="1" maxOccurs="1" name="oauth-authorization-code">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension base="mule:abstractExtensionType">
+                    <xs:sequence></xs:sequence>
+                    <xs:attribute type="xs:string" use="required" name="consumerKey">
+                      <xs:annotation>
+                        <xs:documentation>The OAuth consumerKey as registered with the service provider</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="xs:string" use="required" name="consumerSecret">
+                      <xs:annotation>
+                        <xs:documentation>The OAuth consumerSecret as registered with the service provider</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="xs:string" use="optional" default="https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize" name="authorizationUrl">
+                      <xs:annotation>
+                        <xs:documentation>The service provider's authorization endpoint URL</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="xs:string" use="optional" default="https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token" name="accessTokenUrl">
+                      <xs:annotation>
+                        <xs:documentation>The service provider's accessToken endpoint URL</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="xs:string" use="optional" name="scopes">
+                      <xs:annotation>
+                        <xs:documentation>The OAuth scopes to be requested during the dance. If not provided, it will default to those in the annotation</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="optional" name="resourceOwnerId">
+                      <xs:annotation>
+                        <xs:documentation>The resourceOwnerId which each component should use if it doesn't reference otherwise.</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="xs:string" use="optional" name="before">
+                      <xs:annotation>
+                        <xs:documentation>The name of a flow to be executed right before starting the OAuth dance</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="xs:string" use="optional" name="after">
+                      <xs:annotation>
+                        <xs:documentation>The name of a flow to be executed right after an accessToken has been received</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                  </xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="1" maxOccurs="1" name="oauth-callback-config">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension base="mule:abstractExtensionType">
+                    <xs:sequence></xs:sequence>
+                    <xs:attribute type="xs:string" use="required" name="listenerConfig">
+                      <xs:annotation>
+                        <xs:documentation>A reference to a &lt;http:listener-config /&gt; to be used in order to create the listener that will catch the access token callback endpoint.</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="xs:string" use="required" name="callbackPath">
+                      <xs:annotation>
+                        <xs:documentation>The path of the access token callback endpoint</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="xs:string" use="required" name="authorizePath">
+                      <xs:annotation>
+                        <xs:documentation>The path of the local http endpoint which triggers the OAuth dance</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="xs:string" use="optional" name="externalCallbackUrl">
+                      <xs:annotation>
+                        <xs:documentation>If the callback endpoint is behind a proxy or should be accessed through a non direct URL, use this parameter to tell the OAuth provider the URL it should use to access the callback</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                  </xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="oauth-store-config">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension base="mule:abstractExtensionType">
+                    <xs:sequence></xs:sequence>
+                    <xs:attribute type="xs:string" use="optional" name="objectStore">
+                      <xs:annotation>
+                        <xs:documentation>A reference to the object store that should be used to store each resource owner id's data. If not specified, runtime will automatically provision the default one.</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                  </xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="optional" name="tlsContext"></xs:attribute>
+          <xs:attribute type="xs:string" use="optional" name="proxyConfiguration">
+            <xs:annotation>
+              <xs:documentation>Proxy configuration for the connector.</xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+          <xs:attribute type="xs:string" use="optional" default="query" name="responseType"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="com.mulesoft.connector.microsoft.teams.api.ProxyConfiguration">
+    <xs:annotation>
+      <xs:documentation>Proxy configuration for the connector.</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractExtensionType">
+        <xs:attribute type="mule:expressionString" use="required" name="host"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="required" name="port"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="username"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="password"></xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="AddChannelMemberType" substitutionGroup="mule:abstract-operator" name="add-channel-member">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `ChannelMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="AddChannelMemberType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="userId"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="owner"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="AddGroupMembersType" substitutionGroup="mule:abstract-operator" name="add-group-members">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `GroupMember.ReadWrite.All, Group.ReadWrite.All, Directory.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `GroupMember.ReadWrite.All, Group.ReadWrite.All and Directory.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="AddGroupMembersType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="member-ids"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="groupId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="AddTeamMemberType" substitutionGroup="mule:abstract-operator" name="add-team-member">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `TeamMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `TeamMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="AddTeamMemberType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="userId"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="owner"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CreateChannelType" substitutionGroup="mule:abstract-operator" name="create-channel">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Channel.Create` |Delegated (personal Microsoft account) | Not supported. |Application | `Channel.Create.Group, Channel.Create, Teamwork.Migrate.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="CreateChannelType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="attributes"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CreateMessageType" substitutionGroup="mule:abstract-operator" name="create-message">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `ChannelMessage.Send` |Delegated (personal Microsoft account) | Not supported. |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="CreateMessageType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="message"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CreateTeamType" substitutionGroup="mule:abstract-operator" name="create-team">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Team.Create` |Delegated (personal Microsoft account) | Not supported. |Application | `Team.Create, Teamwork.Migrate.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="CreateTeamType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="attributes"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="DeleteChannelType" substitutionGroup="mule:abstract-operator" name="delete-channel">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Channel.Delete.All` |Delegated (personal Microsoft account) | Not supported. |Application | `Channel.Delete.All, Channel.Delete.Group` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="DeleteChannelType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="DeleteTeamType" substitutionGroup="mule:abstract-operator" name="delete-team">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Group.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `Group.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="DeleteTeamType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetChannelType" substitutionGroup="mule:abstract-operator" name="get-channel">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Channel.ReadBasic.All, ChannelSettings.Read.All, ChannelSettings.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelSettings.Read.Group, ChannelSettings.ReadWrite.Group, Channel.ReadBasic.All, ChannelSettings.Read.All, ChannelSettings.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetChannelType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="advanced-query-params">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="advanced-query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="expand"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="filter"></xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="advancedQueryParams"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetTeamType" substitutionGroup="mule:abstract-operator" name="get-team">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Team.ReadBasic.All, TeamSettings.Read.All, TeamSettings.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `TeamSettings.Read.Group, TeamSettings.ReadWrite.Group, Team.ReadBasic.All, TeamSettings.Read.All, TeamSettings.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetTeamType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="advanced-query-params">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="advanced-query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="expand"></xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="advancedQueryParams"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ListChannelMembersType" substitutionGroup="mule:abstract-operator" name="list-channel-members">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `ChannelMember.Read.All, ChannelMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelMember.Read.All, ChannelMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ListChannelMembersType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ListChannelsType" substitutionGroup="mule:abstract-operator" name="list-channels">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Channel.ReadBasic.All, ChannelSettings.Read.All, ChannelSettings.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelSettings.Read.Group, ChannelSettings.ReadWrite.Group, Channel.ReadBasic.All, ChannelSettings.Read.All, ChannelSettings.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ListChannelsType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="advanced-query-params">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="advanced-query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="filter"></xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="advancedQueryParams"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ListGroupMembersType" substitutionGroup="mule:abstract-operator" name="list-group-members">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `GroupMember.Read.All, Group.Read.All, GroupMember.ReadWrite.All, Group.ReadWrite.All, Directory.Read.All` |Delegated (personal Microsoft account) | Not supported. |Application | `GroupMember.Read.All, Group.Read.All, GroupMember.ReadWrite.All, Group.ReadWrite.All, Directory.Read.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ListGroupMembersType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-object-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="advanced-query-params">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="advanced-query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="groupId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="expand"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="filter"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="orderBy"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="search"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="skip"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="top"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="count"></xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="advancedQueryParams"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ListTeamMembersType" substitutionGroup="mule:abstract-operator" name="list-team-members">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `TeamMember.Read.All, TeamMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `TeamMember.Read.Group, TeamMember.Read.All, TeamMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ListTeamMembersType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="advanced-query-params">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="advanced-query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="filter"></xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="advancedQueryParams"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="RemoveChannelMemberType" substitutionGroup="mule:abstract-operator" name="remove-channel-member">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `ChannelMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="RemoveChannelMemberType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="membershipId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="RemoveGroupMemberType" substitutionGroup="mule:abstract-operator" name="remove-group-member">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `GroupMember.ReadWrite.All, Group.ReadWrite.All, Directory.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `GroupMember.ReadWrite.All, Group.ReadWrite.All, Directory.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="RemoveGroupMemberType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="groupId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="memberId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="RemoveTeamMemberType" substitutionGroup="mule:abstract-operator" name="remove-team-member">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `TeamMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `TeamMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="RemoveTeamMemberType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="membershipId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UnauthorizeType" substitutionGroup="mule:abstract-operator" name="unauthorize">
+    <xs:annotation>
+      <xs:documentation>Deletes all the access token information of a given resource owner id so that it's impossible to execute any operation for that user without doing the authorization dance again</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="UnauthorizeType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1"></xs:sequence>
+        <xs:attribute type="mule:expressionString" use="optional" name="resourceOwnerId">
+          <xs:annotation>
+            <xs:documentation>The id of the resource owner which access should be invalidated</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UpdateChannelType" substitutionGroup="mule:abstract-operator" name="update-channel">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `ChannelSettings.ReadWrite.All,` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelSettings.ReadWrite.Group, ChannelSettings.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="UpdateChannelType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="attributes"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UpdateTeamType" substitutionGroup="mule:abstract-operator" name="update-team">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `TeamSettings.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `TeamSettings.ReadWrite.Group, TeamSettings.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="UpdateTeamType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="attributes"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstract-shared-extension" name="client-credentials-config">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractExtensionType">
+          <xs:sequence minOccurs="1" maxOccurs="1">
+            <xs:element minOccurs="1" maxOccurs="1" ref="mule:abstractConnectionProvider"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:expiration-policy"></xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="required" name="name">
+            <xs:annotation>
+              <xs:documentation>The identifier of this element used to reference it in other components</xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+          <xs:attribute type="mule:expressionInt" use="optional" default="60" name="readTimeout"></xs:attribute>
+          <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" default="SECONDS" name="readTimeoutTimeUnit"></xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns:mule="http://www.mulesoft.org/schema/mule/core" substitutionGroup="mule:abstractConnectionProvider" name="oauth-client-credentials-connection">
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mule:abstractConnectionProviderType">
+          <xs:sequence minOccurs="0" maxOccurs="1">
+            <xs:element minOccurs="0" maxOccurs="1" ref="mule:reconnection"></xs:element>
+            <xs:element xmlns:tls="http://www.mulesoft.org/schema/mule/tls" minOccurs="0" maxOccurs="1" ref="tls:context"></xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="proxy-configuration">
+              <xs:annotation>
+                <xs:documentation>Proxy configuration for the connector.</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension xmlns:microsoftTeams="http://www.mulesoft.org/schema/mule/microsoftTeams" base="microsoftTeams:com.mulesoft.connector.microsoft.teams.api.ProxyConfiguration"></xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="1" maxOccurs="1" name="oauth-client-credentials">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension base="mule:abstractExtensionType">
+                    <xs:sequence></xs:sequence>
+                    <xs:attribute type="mule:expressionString" use="required" name="clientId">
+                      <xs:annotation>
+                        <xs:documentation>The OAuth client id as registered with the service provider</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="clientSecret">
+                      <xs:annotation>
+                        <xs:documentation>The OAuth client secret as registered with the service provider</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="optional" default="https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token" name="tokenUrl">
+                      <xs:annotation>
+                        <xs:documentation>The service provider's token endpoint URL</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="optional" name="scopes">
+                      <xs:annotation>
+                        <xs:documentation>The OAuth scopes to be requested during the dance. If not provided, it will default to those in the annotation</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                  </xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="oauth-store-config">
+              <xs:complexType>
+                <xs:complexContent>
+                  <xs:extension base="mule:abstractExtensionType">
+                    <xs:sequence></xs:sequence>
+                    <xs:attribute type="xs:string" use="optional" name="objectStore">
+                      <xs:annotation>
+                        <xs:documentation>A reference to the object store that should be used to store each resource owner id's data. If not specified, runtime will automatically provision the default one.</xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                  </xs:extension>
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute type="xs:string" use="optional" name="tlsContext"></xs:attribute>
+          <xs:attribute type="xs:string" use="optional" name="proxyConfiguration">
+            <xs:annotation>
+              <xs:documentation>Proxy configuration for the connector.</xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="AddChannelMemberType" substitutionGroup="mule:abstract-operator" name="add-channel-member">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `ChannelMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="AddChannelMemberType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="userId"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="owner"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="AddGroupMembersType" substitutionGroup="mule:abstract-operator" name="add-group-members">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `GroupMember.ReadWrite.All, Group.ReadWrite.All, Directory.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `GroupMember.ReadWrite.All, Group.ReadWrite.All and Directory.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="AddGroupMembersType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="member-ids"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="groupId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="AddTeamMemberType" substitutionGroup="mule:abstract-operator" name="add-team-member">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `TeamMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `TeamMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="AddTeamMemberType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="userId"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="owner"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CreateChannelType" substitutionGroup="mule:abstract-operator" name="create-channel">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Channel.Create` |Delegated (personal Microsoft account) | Not supported. |Application | `Channel.Create.Group, Channel.Create, Teamwork.Migrate.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="CreateChannelType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="attributes"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="CreateTeamType" substitutionGroup="mule:abstract-operator" name="create-team">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Team.Create` |Delegated (personal Microsoft account) | Not supported. |Application | `Team.Create, Teamwork.Migrate.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="CreateTeamType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="attributes"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="DeleteChannelType" substitutionGroup="mule:abstract-operator" name="delete-channel">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Channel.Delete.All` |Delegated (personal Microsoft account) | Not supported. |Application | `Channel.Delete.All, Channel.Delete.Group` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="DeleteChannelType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="DeleteTeamType" substitutionGroup="mule:abstract-operator" name="delete-team">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Group.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `Group.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="DeleteTeamType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetChannelType" substitutionGroup="mule:abstract-operator" name="get-channel">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Channel.ReadBasic.All, ChannelSettings.Read.All, ChannelSettings.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelSettings.Read.Group, ChannelSettings.ReadWrite.Group, Channel.ReadBasic.All, ChannelSettings.Read.All, ChannelSettings.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetChannelType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="advanced-query-params">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="advanced-query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="expand"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="filter"></xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="advancedQueryParams"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="GetTeamType" substitutionGroup="mule:abstract-operator" name="get-team">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Team.ReadBasic.All, TeamSettings.Read.All, TeamSettings.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `TeamSettings.Read.Group, TeamSettings.ReadWrite.Group, Team.ReadBasic.All, TeamSettings.Read.All, TeamSettings.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="GetTeamType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="advanced-query-params">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="advanced-query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="expand"></xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="advancedQueryParams"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ListChannelMembersType" substitutionGroup="mule:abstract-operator" name="list-channel-members">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `ChannelMember.Read.All, ChannelMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelMember.Read.All, ChannelMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ListChannelMembersType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ListChannelsType" substitutionGroup="mule:abstract-operator" name="list-channels">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `Channel.ReadBasic.All, ChannelSettings.Read.All, ChannelSettings.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelSettings.Read.Group, ChannelSettings.ReadWrite.Group, Channel.ReadBasic.All, ChannelSettings.Read.All, ChannelSettings.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ListChannelsType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="advanced-query-params">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="advanced-query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="filter"></xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="advancedQueryParams"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ListGroupMembersType" substitutionGroup="mule:abstract-operator" name="list-group-members">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `GroupMember.Read.All, Group.Read.All, GroupMember.ReadWrite.All, Group.ReadWrite.All, Directory.Read.All` |Delegated (personal Microsoft account) | Not supported. |Application | `GroupMember.Read.All, Group.Read.All, GroupMember.ReadWrite.All, Group.ReadWrite.All, Directory.Read.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ListGroupMembersType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-object-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="advanced-query-params">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="advanced-query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="groupId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="expand"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="filter"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="orderBy"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="search"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="skip"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="top"></xs:attribute>
+        <xs:attribute type="mule:expressionBoolean" use="optional" default="false" name="count"></xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="advancedQueryParams"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="ListTeamMembersType" substitutionGroup="mule:abstract-operator" name="list-team-members">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `TeamMember.Read.All, TeamMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `TeamMember.Read.Group, TeamMember.Read.All, TeamMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="ListTeamMembersType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-byte-streaming-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element minOccurs="0" maxOccurs="1" name="advanced-query-params">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="advanced-query-param">
+                  <xs:complexType>
+                    <xs:attribute type="mule:expressionString" use="required" name="key"></xs:attribute>
+                    <xs:attribute type="mule:expressionString" use="required" name="value"></xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="select"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" name="filter"></xs:attribute>
+        <xs:attribute type="mule:expressionMap" use="optional" name="advancedQueryParams"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="optional" name="target">
+          <xs:annotation>
+            <xs:documentation>The name of a variable on which the operation's output will be placed</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="mule:expressionString" use="optional" default="#[payload]" name="targetValue">
+          <xs:annotation>
+            <xs:documentation>An expression that will be evaluated against the operation's output and the outcome of that expression will be stored in the target variable</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="RemoveChannelMemberType" substitutionGroup="mule:abstract-operator" name="remove-channel-member">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `ChannelMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="RemoveChannelMemberType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="membershipId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="RemoveGroupMemberType" substitutionGroup="mule:abstract-operator" name="remove-group-member">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `GroupMember.ReadWrite.All, Group.ReadWrite.All, Directory.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `GroupMember.ReadWrite.All, Group.ReadWrite.All, Directory.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="RemoveGroupMemberType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="groupId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="memberId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="RemoveTeamMemberType" substitutionGroup="mule:abstract-operator" name="remove-team-member">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `TeamMember.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `TeamMember.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="RemoveTeamMemberType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="membershipId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UnauthorizeType" substitutionGroup="mule:abstract-operator" name="unauthorize">
+    <xs:annotation>
+      <xs:documentation>Deletes all the access token information of a given resource owner id so that it's impossible to execute any operation for that user without doing the authorization dance again</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="UnauthorizeType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1"></xs:sequence>
+        <xs:attribute type="mule:expressionString" use="optional" name="resourceOwnerId">
+          <xs:annotation>
+            <xs:documentation>The id of the resource owner which access should be invalidated</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UpdateChannelType" substitutionGroup="mule:abstract-operator" name="update-channel">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `ChannelSettings.ReadWrite.All,` |Delegated (personal Microsoft account) | Not supported. |Application | `ChannelSettings.ReadWrite.Group, ChannelSettings.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="UpdateChannelType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="attributes"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionString" use="required" name="channelId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" xmlns:mule="http://www.mulesoft.org/schema/mule/core" type="UpdateTeamType" substitutionGroup="mule:abstract-operator" name="update-team">
+    <xs:annotation>
+      <xs:documentation>[%header%autowidth.spread] |=== |Permission Type |Permissions (from least to most privileged) |Delegated (work or school account) | `TeamSettings.ReadWrite.All` |Delegated (personal Microsoft account) | Not supported. |Application | `TeamSettings.ReadWrite.Group, TeamSettings.ReadWrite.All` |===</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:complexType name="UpdateTeamType">
+    <xs:complexContent>
+      <xs:extension xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:abstractOperatorType">
+        <xs:sequence minOccurs="0" maxOccurs="1">
+          <xs:element minOccurs="0" maxOccurs="1" ref="mule:abstract-reconnection-strategy"></xs:element>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="attributes"></xs:element>
+        </xs:sequence>
+        <xs:attribute type="mule:expressionString" use="required" name="teamId"></xs:attribute>
+        <xs:attribute type="mule:expressionInt" use="optional" name="readTimeout"></xs:attribute>
+        <xs:attribute xmlns="http://www.mulesoft.org/schema/mule/microsoftTeams" type="java.util.concurrent.TimeUnitEnumType" use="optional" name="readTimeoutTimeUnit"></xs:attribute>
+        <xs:attribute type="xs:string" use="required" name="config-ref">
+          <xs:annotation>
+            <xs:documentation>The name of the configuration to be used to execute this component</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="java.util.concurrent.TimeUnitEnumType">
+    <xs:union>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NANOSECONDS"></xs:enumeration>
+          <xs:enumeration value="MICROSECONDS"></xs:enumeration>
+          <xs:enumeration value="MILLISECONDS"></xs:enumeration>
+          <xs:enumeration value="SECONDS"></xs:enumeration>
+          <xs:enumeration value="MINUTES"></xs:enumeration>
+          <xs:enumeration value="HOURS"></xs:enumeration>
+          <xs:enumeration value="DAYS"></xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:simpleType>
+        <xs:restriction xmlns:mule="http://www.mulesoft.org/schema/mule/core" base="mule:propertyPlaceholderType"></xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+</xs:schema>
